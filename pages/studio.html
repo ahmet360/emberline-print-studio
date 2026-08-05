@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" class="ep-friendly">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D Design Studio — Emberline Print Co.</title>
+<meta name="description" content="Design in real time on a 3D product: pick a placement, drop a demo artwork, spin it around. Showcase demo of the Emberline in-house customizer." />
+<meta name="theme-color" content="#1A0A0A" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23800000'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='15' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EEP%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<link rel="stylesheet" href="../css/canvas.css" />
+<link rel="stylesheet" href="../css/shop.css" />
+<style>
+/* ============================================================
+   3D Design Studio (showcase demo). Tokens come from styles.css.
+   ============================================================ */
+.eps{padding:calc(var(--3xl) * .5) clamp(20px,5vw,80px) 80px;max-width:1400px;margin-inline:auto}
+.eps__head{max-width:880px;margin-bottom:8px}
+.eps__head h1{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase;color:var(--white);font-size:clamp(44px,6.5vw,88px);line-height:.88;letter-spacing:1.5px;margin:12px 0 16px}
+.eps__head .sub{font-family:'Bricolage Grotesque',sans-serif;font-weight:300;font-size:clamp(12.5px,1vw,14px);color:var(--off);opacity:.82;max-width:52ch;line-height:1.5}
+.eps__label{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.eps__label::before{content:"";width:30px;height:1px;background:var(--rose);opacity:.6}
+.eps__demo-note{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 30px;line-height:1.7}
+
+/* Step 1 — decoration method gate */
+.eps-method-row{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:10px;margin-bottom:12px}
+.eps-method{text-align:left;background:var(--tint);border:1px solid var(--line);padding:18px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .25s,transform .2s}
+.eps-method:hover{border-color:var(--rose);transform:translateY(-2px)}
+.eps-method.on{border:2px solid var(--maroon);background:var(--mid)}
+.eps-method .mk{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}
+.eps-method .mh{font-family:'Bebas Neue',Impact,sans-serif;font-size:24px;letter-spacing:1px;line-height:.95;color:var(--white);text-transform:uppercase}
+.eps-method .md{font-family:'Bricolage Grotesque',sans-serif;font-weight:300;font-size:12.5px;line-height:1.45;color:var(--off)}
+.eps-lock{display:flex;gap:14px;align-items:flex-start;max-width:640px;margin:0 0 26px;padding:14px 18px;background:linear-gradient(150deg,var(--tint),var(--mid));border:1px solid var(--maroon);border-left:3px solid var(--maroon)}
+.eps-lock[hidden]{display:none}
+.eps-lock b{display:block;font-family:'Space Grotesk',monospace;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);margin-bottom:4px}
+.eps-lock small{font-family:'Bricolage Grotesque',sans-serif;font-weight:300;font-size:13px;line-height:1.5;color:var(--off);opacity:.86}
+.eps-method-hint{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--terracotta);margin:0 0 30px}
+.eps-method-hint.done{color:var(--ph-label)}
+.eps-body{transition:opacity .35s var(--ease)}
+.eps-body.is-locked{opacity:.26;pointer-events:none;filter:saturate(.5)}
+
+/* Step 2 — product pills */
+.eps-types{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.eps-type{font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:13px 20px;background:var(--tint);border:1px solid var(--mid);color:var(--off);cursor:pointer;transition:border-color .25s,background .25s,color .25s}
+.eps-type:hover{border-color:var(--rose);color:var(--white)}
+.eps-type.on{background:var(--maroon);color:#fff;border-color:transparent}
+
+/* layout */
+.eps-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,54px);align-items:start}
+@media(max-width:980px){.eps-grid{grid-template-columns:1fr}}
+
+/* stage */
+.eps-stage-wrap{position:sticky;top:110px}
+@media(max-width:980px){.eps-stage-wrap{position:static}}
+.eps-stage{position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid var(--mid);
+  background:radial-gradient(120% 90% at 50% 0%, rgba(128,0,0,.16), transparent 55%),
+             radial-gradient(90% 90% at 50% 45%, #261111, var(--tint) 78%)}
+.eps-stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 140px 30px rgba(0,0,0,.45)}
+.eps-stage canvas.eps3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.eps-hud{position:absolute;top:12px;right:12px;z-index:4;display:flex;gap:6px}
+.eps-hud button{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 12px;background:rgba(26,10,10,.82);border:1px solid var(--line);color:var(--off);cursor:pointer;transition:color .2s,border-color .2s}
+.eps-hud button:hover{color:var(--white);border-color:var(--rose)}
+.eps-hud button.on{background:var(--maroon);color:#fff;border-color:transparent}
+.eps-stage-meta{position:absolute;left:14px;bottom:12px;z-index:4;display:flex;flex-direction:column;gap:3px}
+.eps-stage-meta b{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:20px;letter-spacing:1px;color:var(--white);text-transform:uppercase}
+.eps-stage-meta span{font-family:'Space Grotesk',monospace;font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose)}
+.eps-fallback{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:30px;background:var(--tint)}
+.eps-fallback[hidden]{display:none}
+.eps-fallback p{font-family:'Bricolage Grotesque',sans-serif;font-weight:300;font-size:14px;color:var(--off);max-width:34ch;line-height:1.6;margin-bottom:16px}
+
+/* controls */
+.eps-ctrl{display:flex;flex-direction:column;gap:30px}
+.eps-sec .eps__label{margin-bottom:14px}
+.eps-pills{display:flex;flex-wrap:wrap;gap:8px}
+.eps-pill{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 16px;background:var(--tint);border:1px solid var(--mid);color:var(--off);cursor:pointer;transition:border-color .25s,background .25s,color .25s}
+.eps-pill:hover{border-color:var(--rose);color:var(--white)}
+.eps-pill.on{background:var(--maroon);color:#fff;border-color:transparent}
+.eps-arts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.eps-art{background:var(--tint);border:1px solid var(--line);padding:10px;cursor:pointer;transition:border-color .25s,transform .2s}
+.eps-art:hover{border-color:var(--rose);transform:translateY(-2px)}
+.eps-art.active{border-color:var(--maroon);background:var(--mid)}
+.eps-art img{width:100%;aspect-ratio:1/1;display:block}
+.eps-slider-row{display:grid;grid-template-columns:84px 1fr 52px;align-items:center;gap:12px;margin-top:14px}
+.eps-slider-row label{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.eps-slider-row output{font-family:'Space Grotesk',monospace;font-size:11px;color:var(--off);text-align:right}
+.eps-slider-row input[type=range]{width:100%;accent-color:var(--maroon)}
+.eps-clear{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);margin-top:10px;display:inline-block}
+.eps-qty{width:90px;background:var(--tint);border:1px solid var(--mid);color:var(--white);padding:10px 12px;font-family:'Space Grotesk',monospace;font-size:13px}
+.eps-sum{border:1px solid var(--mid);background:linear-gradient(160deg,var(--tint),#200909);padding:20px}
+.eps-sumrow{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.eps-sumrow:last-child{border-bottom:none}
+.eps-sumrow span{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.eps-sumrow b{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:13px;color:var(--white);text-align:right}
+.eps-sum .fine{font-family:'Space Grotesk',monospace;font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:12px;line-height:1.7}
+.eps-submit-wrap .btn{width:100%;justify-content:center}
+.eps-success{display:none;border:1px solid var(--maroon);background:linear-gradient(160deg,var(--tint),#200909);padding:26px;text-align:center}
+.eps-success.show{display:block}
+.eps-success h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:1px;color:var(--white);text-transform:uppercase;margin-bottom:8px}
+.eps-success p{font-family:'Bricolage Grotesque',sans-serif;font-weight:300;font-size:13.5px;line-height:1.6;color:var(--off);margin-bottom:16px}
+@media(max-width:640px){.eps-method-row{grid-template-columns:1fr}.eps-arts{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="page-fade"></div>
+<div class="top-loader"></div>
+
+<!-- ============================== TOP CONTACT BAR ============================== -->
+<div class="topbar">
+  <a class="tb-item tb-phone" href="tel:+18005550142"><span class="tb-ico" aria-hidden="true">&#9742;</span> (800) 555-0142</a>
+  <span class="tb-item tb-loc">Copperline Commons, Floor 2 &middot; Fairview</span>
+  <span class="tb-spacer"></span>
+  <span class="tb-item tb-hours">Open Today &middot; 10 AM</span>
+  <a class="tb-item tb-cta" href="contact.html">Contact Us</a>
+</div>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="../index.html#home" aria-label="Emberline Print Co. home">
+    <span class="monogram" data-brand-short>EP</span>
+    <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a class="navlink" data-route="products" href="products.html">Custom Order</a>
+    <a class="navlink" data-route="studio" href="studio.html">3D Studio</a>
+    <a class="navlink" data-route="gallery" href="gallery.html">Shop Designs</a>
+    <a class="navlink" data-route="gangsheet" href="gangsheet.html">Gang Sheets</a>
+    <a class="navlink" data-route="about" href="about.html">About</a>
+    <a class="navlink" data-route="contact" href="contact.html">Contact</a>
+    <a class="navlink" data-route="account" href="account.html">Account</a>
+    <a class="nav-cart" href="cart.html" data-cart-open aria-label="Open cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+    <a class="nav-cta" href="products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div class="overlay" id="overlay">
+  <a data-route="products" href="products.html">Custom Order</a>
+  <a data-route="studio" href="studio.html">3D Studio</a>
+  <a data-route="gallery" href="gallery.html">Shop Designs</a>
+  <a data-route="gangsheet" href="gangsheet.html">Gang Sheets</a>
+  <a data-route="about" href="about.html">About</a>
+  <a data-route="contact" href="contact.html">Contact</a>
+  <a data-route="account" href="account.html">Account</a>
+  <a href="cart.html">Cart</a>
+  <a class="ov-shop" href="products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  <div class="ov-foot">Copperline Commons, Floor 2 · Fairview · (800) 555-0142</div>
+</div>
+
+<main class="app-main">
+<section class="eps">
+  <div class="eps__head">
+    <div class="eps__label">The 3D Design Studio</div>
+    <h1>Design It<br>In 3D.</h1>
+    <p class="sub">Pick a product, choose a placement, drop artwork straight onto the surface and spin it around. This is a showcase demo of our in-house customizer.</p>
+  </div>
+  <p class="eps__demo-note">Demo build &middot; simplified geometry, approximate placement zones, sample artwork only. The production models, calibration and pricing are not part of this showcase.</p>
+
+  <!-- Step 1 — decoration method -->
+  <div class="eps__label">Step 1 &middot; Decoration</div>
+  <div class="eps-method-row" role="group" aria-label="Choose a decoration method">
+    <button class="eps-method" type="button" data-method="DTF Print">
+      <span class="mk">Full Color</span>
+      <span class="mh">DTF Print</span>
+      <span class="md">Photo-quality color, pressed onto the garment. Best for detailed art.</span>
+    </button>
+    <button class="eps-method" type="button" data-method="Embroidery">
+      <span class="mk">Stitched</span>
+      <span class="mh">Embroidery</span>
+      <span class="md">Thread-built marks with real texture. Best for logos and crests.</span>
+    </button>
+  </div>
+  <div class="eps-lock" id="epsLock" role="status">
+    <div><b>Pick a method to open the studio</b>
+    <small>DTF and embroidery behave differently on the press, so the studio needs to know which one you are designing for.</small></div>
+  </div>
+  <p class="eps-method-hint" id="epsMethodHint">Pick a method to open the studio.</p>
+
+  <div class="eps-body is-locked" id="epsBody" aria-hidden="true">
+
+    <!-- Step 2 — product -->
+    <div class="eps__label">Step 2 &middot; Pick your product</div>
+    <div class="eps-types" id="epsTypes" role="group" aria-label="Choose a product to customize"></div>
+
+    <div class="eps-grid">
+      <!-- stage -->
+      <div class="eps-stage-wrap">
+        <div class="eps-stage" id="epsStage">
+          <div class="eps-hud" id="epsHud">
+            <button type="button" id="epsHudFront">Front</button>
+            <button type="button" id="epsHudBack">Back</button>
+            <button type="button" id="epsHudSpin" aria-pressed="false">Spin</button>
+            <button type="button" id="epsHudReset">Reset</button>
+          </div>
+          <div class="eps-stage-meta">
+            <b id="epsStageProduct">T-Shirt</b>
+            <span>Drag to spin &middot; drag your art to place it</span>
+          </div>
+          <div class="eps-fallback" id="epsFallback" hidden>
+            <div>
+              <p>The 3D stage needs WebGL and a connection to load. No problem: the 2D design canvas does the same job.</p>
+              <a class="btn btn--primary" href="products.html">Open the 2D Designer <span class="arr">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- controls -->
+      <div class="eps-ctrl">
+        <div class="eps-sec">
+          <div class="eps__label">Step 3 &middot; Placement</div>
+          <div class="eps-pills" id="epsZones" role="group" aria-label="Choose a placement zone"></div>
+        </div>
+
+        <div class="eps-sec">
+          <div class="eps__label">Step 4 &middot; Artwork</div>
+          <div class="eps-arts" id="epsArts" role="group" aria-label="Choose a demo artwork"></div>
+          <p class="art-pick-note">Demo build &middot; upload is disabled. Each placement keeps its own artwork.</p>
+          <div class="eps-slider-row">
+            <label for="epsScale">Scale</label>
+            <input type="range" id="epsScale" min="20" max="100" value="70" disabled>
+            <output id="epsScaleVal">70%</output>
+          </div>
+          <div class="eps-slider-row">
+            <label for="epsRot">Rotate</label>
+            <input type="range" id="epsRot" min="-180" max="180" step="5" value="0" disabled>
+            <output id="epsRotVal">0&deg;</output>
+          </div>
+          <a class="eps-clear" id="epsArtClear" href="#">Clear this placement</a>
+        </div>
+
+        <div class="eps-sec">
+          <div class="eps__label">Step 5 &middot; Color, size &amp; quantity</div>
+          <div class="swatch-row" id="epsSwatches" style="margin-bottom:14px"></div>
+          <div class="eps-pills" id="epsSizes" style="margin-bottom:14px"></div>
+          <input class="eps-qty" id="epsQty" type="number" min="1" value="1" aria-label="Quantity">
+        </div>
+
+        <div class="eps-sum">
+          <div class="eps-sumrow"><span>Method</span><b id="epsSumMethod">&mdash;</b></div>
+          <div class="eps-sumrow"><span>Product</span><b id="epsSumProduct">&mdash;</b></div>
+          <div class="eps-sumrow"><span>Placements</span><b id="epsSumZone">&mdash;</b></div>
+          <div class="eps-sumrow"><span>Color</span><b id="epsSumColor">&mdash;</b></div>
+          <div class="eps-sumrow"><span>Size</span><b id="epsSumSize">&mdash;</b></div>
+          <div class="eps-sumrow"><span>Quantity</span><b id="epsSumQty">1</b></div>
+          <p class="fine">Showcase demo &middot; no pricing, no checkout, nothing leaves this page.</p>
+        </div>
+
+        <div class="eps-submit-wrap">
+          <button type="button" class="btn btn--primary is-disabled" id="epsSubmit">Finish the Demo <span class="arr">&rarr;</span></button>
+        </div>
+
+        <div class="eps-success" id="epsSuccess" role="status">
+          <h3>That's the studio.</h3>
+          <p>In production this order, with every placed artwork attached, would land straight in the shop's queue. This showcase stops here, on purpose.</p>
+          <a class="ghost" id="epsAgain" href="#">&larr; Design another</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="monogram" data-brand-short>EP</span>
+        <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+      </div>
+      <p>Custom printing, embroidery and DTF transfers inside Copperline Commons, Fairview. Tees, hoodies, hats, drinkware and totes for teams, schools and businesses, made in house.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <a href="products.html">Custom Order</a>
+      <a href="gallery.html">Shop Designs</a>
+      <a data-route="contact" href="contact.html">Contact</a>
+    </div>
+    <div class="foot-col">
+      <h4>Visit</h4>
+      <p>214 Copperline Commons<br>Floor 2, Fairview</p>
+      <a href="tel:+18005550142">(800) 555-0142</a>
+      <a href="https://www.emberlineprint.example" target="_blank" rel="noopener">emberlineprint.example</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="dotline">
+      <span>&copy; 2026 <span data-brand>Emberline Print Co.</span></span><span class="dot">&middot;</span>
+      <span>emberlineprint.example</span><span class="dot">&middot;</span>
+      <span>Fairview</span>
+    </div>
+    <a class="topbtn" href="../index.html#home">Back to Home <span>&uarr;</span></a>
+  </div>
+</footer>
+
+<script src="../js/brand.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/account.js"></script>
+<!-- The 3D studio ships minified on purpose: this repo is a visual showcase,
+     not a redistributable kit. See the README for the reasoning. -->
+<script type="module" src="../js/studio.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Demo product illustration">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#241010"/><stop offset="1" stop-color="#160808"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.32" r="0.75">
+    <stop offset="0" stop-color="#800000" stop-opacity="0.14"/><stop offset="1" stop-color="#800000" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<rect width="600" height="800" fill="url(#glow)"/>
+<g transform="translate(100,200) scale(2)">
+  <g style="fill:none">
+    <style>.g{fill:#241416;stroke:#4A3A3C;stroke-width:1.6;stroke-linejoin:round}.l{fill:none;stroke:#4A3A3C;stroke-width:1.2}.h{fill:none;stroke:#4A3A3C;stroke-width:2}.d{fill:#4A3A3C}</style>
+    <rect class="g" x="42" y="30" width="116" height="140" rx="5"/>
+<line class="l" x1="42" y1="65" x2="158" y2="65"/><line class="l" x1="42" y1="100" x2="158" y2="100"/><line class="l" x1="42" y1="135" x2="158" y2="135"/>
+    
+  </g>
+</g>
+</svg>

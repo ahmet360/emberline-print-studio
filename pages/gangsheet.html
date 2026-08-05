@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gang Sheet Builder — Emberline Print Co.</title>
+<meta name="description" content="Build a DTF gang sheet: pack your artwork onto a print sheet and order in one go." />
+<meta name="theme-color" content="#1A0A0A" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23800000'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='15' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EEP%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<link rel="stylesheet" href="../css/shop.css" />
+</head>
+<body>
+<div class="page-fade"></div>
+<div class="top-loader"></div>
+
+<!-- ============================== TOP CONTACT BAR ============================== -->
+<div class="topbar">
+  <a class="tb-item tb-phone" href="tel:+18005550142"><span class="tb-ico" aria-hidden="true">&#9742;</span> (800) 555-0142</a>
+  <span class="tb-item tb-loc">Copperline Commons, Floor 2 &middot; Fairview</span>
+  <span class="tb-spacer"></span>
+  <span class="tb-item tb-hours">Open Today &middot; 10 AM</span>
+  <a class="tb-item tb-cta" href="contact.html">Contact Us</a>
+</div>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="../index.html#home" aria-label="Emberline Print Co. home">
+    <span class="monogram" data-brand-short>EP</span>
+    <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a class="navlink" data-route="products" href="products.html">Custom Order</a>
+    <a class="navlink" data-route="studio" href="studio.html">3D Studio</a>
+    <a class="navlink" data-route="gallery" href="gallery.html">Shop Designs</a>
+    <a class="navlink" data-route="gangsheet" href="gangsheet.html">Gang Sheets</a>
+    <a class="navlink" data-route="about" href="about.html">About</a>
+    <a class="navlink" data-route="contact" href="contact.html">Contact</a>
+    <a class="navlink" data-route="account" href="account.html">Account</a>
+    <a class="nav-cart" href="cart.html" data-cart-open aria-label="Open cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+    <a class="nav-cta" href="products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div class="overlay" id="overlay">
+  <a data-route="products" href="products.html">Custom Order</a>
+  <a data-route="studio" href="studio.html">3D Studio</a>
+  <a data-route="gallery" href="gallery.html">Shop Designs</a>
+  <a data-route="gangsheet" href="gangsheet.html">Gang Sheets</a>
+  <a data-route="about" href="about.html">About</a>
+  <a data-route="contact" href="contact.html">Contact</a>
+  <a data-route="account" href="account.html">Account</a>
+  <a href="cart.html">Cart</a>
+  <a class="ov-shop" href="products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  <div class="ov-foot">Copperline Commons, Floor 2 · Fairview · (800) 555-0142</div>
+</div>
+
+<main class="app-main">
+  <section class="page-head bg-mid page-head--art">
+    <p class="tag">DTF Gang Sheet Builder</p>
+    <h1>Pack The Sheet.<br>Pay Less.</h1>
+    <p class="sub">Drop multiple designs onto one DTF transfer sheet, size and arrange them, then order the whole sheet at once. Perfect for mixed batches, team sets and small businesses.</p>
+  </section>
+
+  <div class="color-accent-bar" aria-hidden="true"></div>
+
+  <!-- ===== How it works ===== -->
+  <section class="gs-how">
+    <div class="gs-how-step reveal"><span class="gs-how-n">01</span><h3>Pick a Sheet</h3><p>Choose a sheet size. The bigger the sheet, the lower the cost per inch.</p></div>
+    <div class="gs-how-step reveal"><span class="gs-how-n">02</span><h3>Add Your Art</h3><p>Transparent PNGs drop straight onto the sheet, sized in real inches.</p></div>
+    <div class="gs-how-step reveal"><span class="gs-how-n">03</span><h3>Nest &amp; Order</h3><p>Auto-nest to fill the gaps, then order the full sheet ready to press.</p></div>
+  </section>
+
+  <!-- ===== Builder shell (design-only mock; live builder mounts below) ===== -->
+  <section class="gs-wrap">
+    <div class="gs-builder">
+
+      <!-- Toolbar -->
+      <div class="gs-tools reveal">
+        <div class="gs-tool-group">
+          <span class="gs-tool-label">Sheet Size</span>
+          <div class="gs-size-list" id="gsSizeList">
+            <button class="gs-size active" type="button" data-w="22" data-h="24"  data-price="28">22 &times; 24 in</button>
+            <button class="gs-size" type="button" data-w="22" data-h="60"  data-price="55">22 &times; 60 in</button>
+            <button class="gs-size" type="button" data-w="22" data-h="120" data-price="99">22 &times; 120 in</button>
+          </div>
+        </div>
+        <div class="gs-tool-group">
+          <span class="gs-tool-label">Add Artwork</span>
+          <button class="gs-drop" type="button" id="gsDrop">
+            <span class="gs-drop-ico" aria-hidden="true">&#8682;</span>
+            <span>Artwork drops here in the production build<br><small>demo is preview-only &middot; click to contact us</small></span>
+          </button>
+        </div>
+        <ul class="gs-tips">
+          <li>300 DPI, transparent PNG works best</li>
+          <li>We auto-nest to save sheet space</li>
+          <li>Mixed designs on one sheet are fine</li>
+        </ul>
+      </div>
+
+      <!-- Stage -->
+      <div class="gs-stage reveal">
+        <div class="gs-sheet" id="gsSheet">
+          <div id="builderMount" class="gs-mount" data-builder-mount>
+            <!-- demo-only sheet preview -->
+            <div class="gs-art" style="left:5%;top:6%;width:38%"><img src="../assets/img/demo-art-1.svg" alt="Placed design preview"></div>
+            <div class="gs-art" style="left:50%;top:5%;width:34%"><img src="../assets/img/demo-art-2.svg" alt="Placed design preview"></div>
+            <div class="gs-art" style="left:8%;top:46%;width:30%"><img src="../assets/img/demo-art-3.svg" alt="Placed design preview"></div>
+            <div class="gs-art" style="left:44%;top:44%;width:42%"><img src="../assets/img/demo-art-4.svg" alt="Placed design preview"></div>
+            <span class="gs-mount-note">Drag-and-drop builder lives here in the production build</span>
+          </div>
+          <span class="gs-ruler gs-ruler-top" aria-hidden="true" id="gsRulerW">22 in</span>
+          <span class="gs-ruler gs-ruler-side" aria-hidden="true" id="gsRulerH">24 in</span>
+        </div>
+        <p class="gs-sheet-cap">Preview only. In the production build a live drag-and-drop builder loads in this frame.</p>
+      </div>
+
+      <!-- Summary -->
+      <div class="gs-summary reveal">
+        <h3>Your Sheet</h3>
+        <div class="gs-sum-row"><span>Sheet size</span><b id="gsSumSize">22 &times; 24 in</b></div>
+        <div class="gs-sum-row"><span>Designs placed</span><b>4</b></div>
+        <div class="gs-usage"><span class="gs-usage-label">Sheet used <b id="gsUsagePct">68%</b></span><span class="gs-usage-bar"><i id="gsUsageFill" style="width:68%"></i></span></div>
+        <div class="gs-sum-row total"><span>Estimated total</span><b id="gsSumPrice">$28</b></div>
+        <button class="btn btn--primary" type="button" id="gsAdd">Add Sheet to Cart <span class="arr">&rarr;</span></button>
+        <a class="btn btn--outline" href="contact.html">Send Us the Artwork <span class="arr">&rarr;</span></a>
+        <p class="gs-fine">Demo builder &middot; pricing is illustrative. Nothing is ordered or charged.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Cross-sell to the transfers catalog ===== -->
+  <div class="note-band">
+    <p>Just need one design? Order a ready-to-press DTF transfer by size instead.</p>
+    <a class="ghost" href="products.html">Shop DTF Transfers <span class="arr">&rarr;</span></a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="monogram" data-brand-short>EP</span>
+        <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+      </div>
+      <p>Custom printing, embroidery and DTF transfers inside Copperline Commons, Fairview.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <a href="products.html">Custom Order</a>
+      <a href="gallery.html">Shop Designs</a>
+      <a href="cart.html">Cart</a>
+      <a data-route="contact" href="contact.html">Contact</a>
+    </div>
+    <div class="foot-col">
+      <h4>Visit</h4>
+      <p>214 Copperline Commons<br>Floor 2, Fairview</p>
+      <a href="tel:+18005550142">(800) 555-0142</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="dotline"><span>&copy; 2026 <span data-brand>Emberline Print Co.</span></span></div>
+    <a class="topbtn" href="../index.html#home">Back to Home <span>&uarr;</span></a>
+  </div>
+</footer>
+
+<script src="../js/brand.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/account.js"></script>
+<script>
+/* Demo-only interactivity: sheet size drives the summary + preview ruler. */
+(function () {
+  var list = document.getElementById('gsSizeList');
+  if (!list) return;
+  var sumSize = document.getElementById('gsSumSize');
+  var sumPrice = document.getElementById('gsSumPrice');
+  var rulerW = document.getElementById('gsRulerW');
+  var rulerH = document.getElementById('gsRulerH');
+  var usagePct = document.getElementById('gsUsagePct');
+  var usageFill = document.getElementById('gsUsageFill');
+  var current = { w: 22, h: 24, price: 28 };
+
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('.gs-size'); if (!b) return;
+    list.querySelectorAll('.gs-size').forEach(function (x) { x.classList.remove('active'); });
+    b.classList.add('active');
+    current = { w: +b.dataset.w, h: +b.dataset.h, price: +b.dataset.price };
+    if (sumSize) sumSize.innerHTML = current.w + ' &times; ' + current.h + ' in';
+    if (sumPrice) sumPrice.textContent = '$' + current.price;
+    if (rulerW) rulerW.textContent = current.w + ' in';
+    if (rulerH) rulerH.textContent = current.h + ' in';
+    // taller sheets read as "more room to fill" in the demo usage meter
+    var pct = 24;
+    if (current.h <= 24) { pct = 68; } else if (current.h <= 60) { pct = 41; }
+    if (usagePct) usagePct.textContent = pct + '%';
+    if (usageFill) usageFill.style.width = pct + '%';
+  });
+
+  var drop = document.getElementById('gsDrop');
+  if (drop) drop.addEventListener('click', function () {
+    if (window.EPNavigate) window.EPNavigate('contact.html'); else window.location.href = 'contact.html';
+  });
+
+  var add = document.getElementById('gsAdd');
+  if (add) add.addEventListener('click', function () {
+    if (window.EPCart) {
+      EPCart.add({
+        productId: 'gang-' + current.w + 'x' + current.h,
+        title: 'DTF Gang Sheet ' + current.w + ' x ' + current.h + ' in',
+        unitPrice: current.price,
+        quantity: 1,
+        image: '../assets/img/demo-art-1.svg',
+        options: { size: current.w + ' x ' + current.h + ' in' },
+        kind: 'gangsheet'
+      });
+    } else {
+      console.log('Emberline Print Co. — gang sheet added:', current);
+    }
+  });
+})();
+</script>
+</body>
+</html>

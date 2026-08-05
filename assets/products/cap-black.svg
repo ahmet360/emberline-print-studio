@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Demo product illustration">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#241010"/><stop offset="1" stop-color="#160808"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.32" r="0.75">
+    <stop offset="0" stop-color="#800000" stop-opacity="0.14"/><stop offset="1" stop-color="#800000" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<rect width="600" height="800" fill="url(#glow)"/>
+<g transform="translate(100,200) scale(2)">
+  <g style="fill:none">
+    <style>.g{fill:#1C1416;stroke:#4A3A3C;stroke-width:1.6;stroke-linejoin:round}.l{fill:none;stroke:#4A3A3C;stroke-width:1.2}.h{fill:none;stroke:#4A3A3C;stroke-width:2}.d{fill:#4A3A3C}</style>
+    <path class="g" d="M44,116 C44,62 156,62 156,116 Z"/>
+<path class="g" d="M48,116 C72,144 132,144 156,116 C150,110 54,110 48,116 Z"/>
+<circle class="d" cx="100" cy="66" r="4"/><path class="l" d="M100,70 L100,116"/>
+    <g stroke="#C97070" stroke-width="1.6" fill="none" stroke-linecap="round" transform="translate(0,-12)">
+  <circle cx="100" cy="92" r="8"/>
+  <path d="M100,80 L100,76 M112,84 L115,81 M88,84 L85,81 M114,96 L118,96 M86,96 L82,96"/>
+  <path d="M80,112 L92,100 L102,110 L114,98 L120,104"/>
+</g>
+  </g>
+</g>
+</svg>

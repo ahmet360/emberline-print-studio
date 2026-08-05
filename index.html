@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en" class="ep-friendly">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emberline Print Co. — Custom Apparel & Printing · Copperline Commons, Fairview</title>
+<meta name="description" content="Custom t-shirts, hoodies, embroidered hats, tumblers and tote bags. Printed and embroidered in house on the second floor of Copperline Commons, Fairview. 4.9 stars across 140 customer reviews." />
+<meta name="theme-color" content="#1A0A0A" />
+
+<!-- Favicon: maroon EP block, matches the brand mark -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23800000'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='15' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EEP%3C/text%3E%3C/svg%3E" />
+
+<!-- External call 1: Google Fonts (Bebas Neue + Bricolage Grotesque + Space Grotesk) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+
+<style>
+/* ============================================================
+   EMBERLINE PRINT CO. — V1 MOCKUP (Dark Theme)
+   All theme values live in :root.
+   Source of truth: the Emberline design system (Dark Theme v1.1)
+   ============================================================ */
+:root{
+  /* ---- Surface stops (darkest accent -> lightest surface) ---- */
+  --maroon-deep:#5C0000;  /* button hover only            */
+  --maroon:     #800000;  /* primary accent / CTA         */
+  --mid:        #3D0000;  /* maroon-mid section anchor     */
+  --tint:       #2A0A0A;  /* elevated: nav, cards, footer  */
+  --base:       #1A0A0A;  /* page background               */
+
+  /* ---- Text ---- */
+  --white:      #FFFFFF;  /* headlines                     */
+  --off:        #F0E8E8;  /* body / off-white              */
+  --muted:      #C0B0B0;  /* captions, metadata            */
+  --rose:       #C97070;  /* faded terracotta: labels/links*/
+  --ph-label:   #6A4040;  /* placeholder fill label        */
+
+  /* ---- Earthy accents (sparing) ---- */
+  --terracotta: #f1caca;  /* one section per page          */
+  --sandstone:  #C2A882;  /* pills / badges                */
+  --ink-terra:  #2A1510;  /* text on terracotta            */
+  --ink-sand:   #2A1A0A;  /* text on sandstone             */
+
+  /* ---- Lines / overlays (warm, never cool gray) ---- */
+  --line:       rgba(240,232,232,.12);
+  --line-soft:  rgba(240,232,232,.07);
+  --strip:      rgba(128,0,0,.86);
+
+  /* ---- Spacing ---- */
+  --xs:4px; --sm:8px; --md:16px; --lg:24px; --xl:40px; --2xl:72px; --3xl:120px;
+
+  /* ---- Motion ---- */
+  --ease:     cubic-bezier(.2,.7,.2,1);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+
+  --nav-h:74px;
+}
+
+/* ---------------- Reset ---------------- */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base);
+  color:var(--off);
+  font-family:'Bricolage Grotesque',system-ui,sans-serif;
+  font-weight:400;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,iframe{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--maroon);color:var(--white)}
+:focus-visible{outline:2px solid var(--off);outline-offset:3px}
+
+/* ---------------- Type primitives ---------------- */
+.display{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:1.5px;color:var(--white)}
+.label{font-family:'Space Grotesk',monospace;text-transform:uppercase;font-weight:500;font-size:11px;letter-spacing:2px;color:var(--rose)}
+.accent{color:var(--maroon)}
+
+/* ---------------- Buttons (radius 0) ---------------- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:600;
+  font-size:13px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:14px 26px;border-radius:0;
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .2s var(--ease);
+}
+.btn:active{transform:translateY(1px)}
+.btn .arr{transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn--primary{background:var(--maroon);color:var(--white)}
+.btn--primary:hover{background:var(--maroon-deep)}
+.btn--outline{background:transparent;border:1.5px solid var(--white);color:var(--white)}
+.btn--outline:hover{border-color:var(--rose);color:var(--rose)}
+
+.ghost{
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:400;
+  font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--rose);
+  text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;
+  display:inline-flex;align-items:center;gap:8px;transition:gap .3s var(--ease),color .3s var(--ease);
+}
+.ghost .arr{transition:transform .3s var(--ease)}
+.ghost:hover{gap:12px;color:var(--terracotta)}
+
+.pill{
+  font-family:'Space Grotesk',monospace;font-weight:500;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  background:var(--sandstone);color:var(--ink-sand);padding:5px 12px;border-radius:100px;display:inline-block;
+}
+.price{font-family:'Space Grotesk',monospace;font-weight:500;font-size:15px;color:var(--white);letter-spacing:.5px}
+
+/* ---------------- Section frame ---------------- */
+section{padding:var(--3xl) clamp(20px,6vw,96px);position:relative;scroll-margin-top:var(--nav-h)}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.eyebrow .tick{width:34px;height:1px;background:var(--rose);opacity:.6}
+
+.bg-base{background:var(--base)}
+.bg-mid{background:var(--mid)}
+.bg-tint{background:var(--tint)}
+.bg-terracotta{background:var(--terracotta);color:var(--ink-terra)}
+
+/* ============================================================
+   NAV (transparent over hero -> solid tint on scroll)
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(20px,6vw,96px);color:var(--off);
+  transition:transform .4s var(--ease),background .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav--solid{background:var(--tint);box-shadow:0 10px 30px -18px rgba(0,0,0,.8);border-bottom:1px solid var(--line)}
+.nav--hidden{transform:translateY(-100%)}
+.brand{display:flex;align-items:center;gap:13px}
+.monogram{
+  width:38px;height:38px;background:var(--maroon);color:var(--white);
+  display:grid;place-items:center;border-radius:0;flex:none;
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;letter-spacing:.5px;line-height:1;
+}
+.wordmark{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:2px;line-height:1;padding-top:3px;color:var(--white)}
+.wordmark small{display:block;font-family:'Space Grotesk',monospace;font-size:8px;letter-spacing:3px;color:var(--rose);padding-top:3px}
+
+.nav-links{display:flex;align-items:center;gap:34px}
+.navlink{font-family:'Space Grotesk',monospace;font-weight:500;font-size:12px;letter-spacing:2px;text-transform:uppercase;position:relative;padding:6px 0;color:var(--off);opacity:.92;transition:opacity .3s var(--ease)}
+.navlink::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--maroon);transition:right .35s var(--ease)}
+.navlink:hover{opacity:1}
+.navlink:hover::after{right:0}
+.nav-cta{font-family:'Space Grotesk',monospace;font-weight:500;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:var(--maroon);color:var(--white);padding:10px 18px;transition:background .3s var(--ease)}
+.nav-cta:hover{background:var(--maroon-deep)}
+
+.burger{display:none;width:44px;height:44px;position:relative;flex:none}
+.burger span{position:absolute;left:10px;width:24px;height:2px;background:currentColor;transition:transform .35s var(--ease),opacity .25s var(--ease)}
+.burger span:nth-child(1){top:15px}
+.burger span:nth-child(2){top:21px}
+.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+.overlay{
+  position:fixed;inset:0;z-index:99;background:var(--base);color:var(--white);
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+  padding:0 clamp(20px,6vw,96px);
+  transform:translateY(-100%);transition:transform .55s var(--ease-out);
+}
+.overlay.open{transform:translateY(0)}
+.overlay a{font-family:'Bebas Neue',sans-serif;font-size:clamp(46px,12vw,92px);letter-spacing:2px;line-height:1.08}
+.overlay a .num{font-family:'Space Grotesk',monospace;font-size:13px;letter-spacing:3px;color:var(--maroon);margin-right:18px;vertical-align:middle}
+.overlay .ov-foot{margin-top:46px;font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:2px;color:var(--rose);text-transform:uppercase}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--nav-h) + 40px);padding-bottom:60px;overflow:hidden}
+.hero-inner{position:relative;z-index:1;max-width:1100px}
+.hero h1{font-family:'Bebas Neue',sans-serif;text-transform:uppercase;color:var(--white);font-size:clamp(56px,13vw,168px);line-height:.86;letter-spacing:2px;margin:14px 0 26px}
+.hero p.sub{font-size:clamp(16px,1.6vw,20px);font-weight:300;max-width:560px;color:var(--off);line-height:1.55;margin-bottom:38px}
+.hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-bottom:64px}
+.hero-stats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);max-width:880px}
+.hero-stats .stat{padding:22px 34px 0 0;margin-right:34px;border-right:1px solid var(--line)}
+.hero-stats .stat:last-child{border-right:none}
+.hero-stats .big{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:1px;line-height:1;color:var(--white);display:flex;align-items:baseline;gap:8px}
+.hero-stats .big .star{color:var(--terracotta);font-size:26px}
+.hero-stats .cap{font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--off);margin-top:8px}
+
+/* ============================================================
+   MARQUEE (maroon mid band)
+   ============================================================ */
+.marquee{background:var(--mid);color:var(--white);overflow:hidden;padding:14px 0;border-block:1px solid var(--line)}
+.marquee-track{display:flex;width:max-content;animation:scrollx 40s linear infinite;will-change:transform}
+.marquee-group{display:flex;flex:none;align-items:center}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-link{font-family:'Space Grotesk',monospace;font-weight:500;font-size:14px;letter-spacing:3px;text-transform:uppercase;
+  padding:8px 26px;display:inline-flex;align-items:center;gap:26px;color:var(--white);position:relative;
+  transition:color .25s var(--ease),background .25s var(--ease)}
+.marquee-link::after{content:"";width:6px;height:6px;background:var(--sandstone);transform:rotate(45deg);transition:background .25s var(--ease)}
+.marquee-link:hover,.marquee-link:focus-visible{color:var(--sandstone)}
+.marquee-link:hover::after,.marquee-link:focus-visible::after{background:var(--terracotta)}
+/* two identical groups; translating by exactly one group width (-50%) is seamless at any viewport, ultrawide included */
+@keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============================================================
+   CATALOG (#catalog, tint)
+   ============================================================ */
+.cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+.cat-head h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,80px);letter-spacing:1.5px;line-height:.9;color:var(--white)}
+.cat-head p{font-weight:300;max-width:36ch;color:var(--off);opacity:.85}
+.tabs{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-family:'Space Grotesk',monospace;font-weight:500;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:16px 18px;white-space:nowrap;position:relative;color:var(--off);opacity:.55;transition:opacity .3s var(--ease)}
+.tab::after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;height:2px;background:var(--maroon);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.tab:hover{opacity:.85}
+.tab[aria-pressed="true"]{opacity:1;color:var(--white)}
+.tab[aria-pressed="true"]::after{transform:scaleX(1)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--mid)}
+.tile{position:relative;aspect-ratio:4/5;overflow:hidden;border-right:1px solid var(--mid);border-bottom:1px solid var(--mid);display:block;background:var(--tint)}
+.tile.hidden{display:none}
+.tile-art{position:absolute;inset:0;background:var(--tint);display:grid;place-items:center;transition:transform .6s var(--ease-out)}
+.tile-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile:hover .tile-art{transform:scale(1.05)}
+.tile-art .ghosticon{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:40%;color:rgba(128,0,0,.22);line-height:1;letter-spacing:2px}
+.tile-art .lbl{position:relative;font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--ph-label)}
+.tile-meta{position:absolute;left:0;bottom:0;right:0;background:var(--strip);color:var(--white);padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tile-meta .tile-name{font-family:'Bebas Neue',sans-serif;font-size:25px;letter-spacing:1px;line-height:.95;color:var(--white)}
+.tile-tag{position:absolute;top:14px;left:14px;z-index:2}
+.cat-prompt{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:54px;padding:30px 0;border-top:1px solid var(--line)}
+.cat-prompt p{font-weight:300;font-size:18px;max-width:48ch;color:var(--off)}
+
+/* ============================================================
+   WHY EP (maroon mid)
+   ============================================================ */
+.why h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,78px);letter-spacing:1.5px;line-height:.92;color:var(--white);margin-bottom:56px;max-width:14ch}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.why-col{padding:38px 34px 38px 0;border-right:1px solid var(--line)}
+.why-col:last-child{border-right:none;padding-right:0}
+.why-col h3{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;line-height:.95;color:var(--white);margin-bottom:14px}
+.why-col p{font-weight:300;font-size:17px;line-height:1.6;max-width:32ch;color:var(--off)}
+.why-foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;margin-top:54px;padding-top:30px;border-top:1px solid var(--line)}
+.proof{display:flex;align-items:center;gap:14px;font-family:'Space Grotesk',monospace;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--off)}
+.proof .stars{color:var(--terracotta);letter-spacing:2px;font-size:15px}
+.proof a{color:var(--rose);text-decoration:underline;text-underline-offset:4px}
+
+/* ============================================================
+   WHO WE PRINT FOR (base, offset editorial)
+   ============================================================ */
+.who h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,78px);letter-spacing:1.5px;line-height:.92;color:var(--white);margin-bottom:50px}
+.who-row{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:30px;padding:34px 0;border-top:1px solid var(--line);transition:transform .4s var(--ease)}
+.who-row:last-child{border-bottom:1px solid var(--line)}
+.who-row:hover{transform:translateX(14px)}
+.who-row .ri{font-family:'Space Grotesk',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--sandstone)}
+.who-row .rt{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,4vw,50px);letter-spacing:1px;line-height:.95;color:var(--white)}
+.who-row .rd{font-weight:300;font-size:15px;color:var(--off);opacity:.8;margin-top:6px;max-width:46ch}
+.who-row .rl{white-space:nowrap}
+
+/* ============================================================
+   TERRACOTTA CTA BAND (the one terracotta)
+   ============================================================ */
+.cta-band{text-align:left}
+.cta-band .eyebrow .tick{background:var(--ink-terra);opacity:.5}
+.cta-band .label{color:var(--ink-terra);opacity:.8}
+.cta-band h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,120px);letter-spacing:2px;line-height:.9;color:var(--ink-terra);margin-bottom:30px}
+.cta-band p{font-weight:300;font-size:18px;color:var(--ink-terra);max-width:48ch;margin-bottom:34px;opacity:.9}
+
+/* ============================================================
+   PROCESS (base)
+   ============================================================ */
+.proc h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,78px);letter-spacing:1.5px;line-height:.92;color:var(--white);margin-bottom:46px}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.proc-step{padding:34px 26px 34px 0;border-right:1px solid var(--line)}
+.proc-step:last-child{border-right:none;padding-right:0}
+.proc-step .pn{font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:2px;color:var(--terracotta);margin-bottom:20px}
+.proc-step h3{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:1px;line-height:.95;color:var(--white);margin-bottom:12px}
+.proc-step p{font-weight:300;font-size:15px;line-height:1.55;color:var(--off);opacity:.85;max-width:26ch}
+
+/* ============================================================
+   REVIEWS (maroon mid)
+   ============================================================ */
+.rev-head{margin-bottom:50px;max-width:1000px}
+.rev-head h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,80px);letter-spacing:1.5px;line-height:.92;color:var(--white)}
+.featured-quote{font-family:'Bricolage Grotesque',sans-serif;font-weight:300;font-size:clamp(24px,3.4vw,40px);line-height:1.25;max-width:20ch;margin-top:30px;color:var(--white)}
+.featured-quote .accent{color:var(--terracotta)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:60px}
+.rev-card{padding:36px 30px 36px 0;border-right:1px solid var(--line)}
+.rev-card:last-child{border-right:none;padding-right:0}
+.rev-card .stars{color:var(--terracotta);letter-spacing:3px;font-size:14px;margin-bottom:18px}
+.rev-card blockquote{font-weight:400;font-size:17px;line-height:1.55;color:var(--off);margin-bottom:24px}
+.rev-card .whoami{display:flex;align-items:center;gap:12px}
+.rev-card .av{width:38px;height:38px;background:var(--maroon);color:var(--white);display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px;line-height:1;flex:none}
+.rev-card .meta strong{font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:1px;display:block;color:var(--white)}
+.rev-card .meta span{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:1px;color:var(--rose);text-transform:uppercase}
+.rev-foot{margin-top:48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+
+/* ============================================================
+   CONTACT (#contact, base)
+   ============================================================ */
+.contact h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,82px);letter-spacing:1.5px;line-height:.9;color:var(--white);margin-bottom:18px}
+.contact .lead{font-weight:300;font-size:18px;max-width:46ch;color:var(--off);opacity:.85;margin-bottom:60px}
+.contact-grid{display:grid;grid-template-columns:0.85fr 1.15fr;border-top:1px solid var(--line)}
+.contact-left{padding:44px 48px 44px 0;border-right:1px solid var(--line)}
+.contact-right{padding:44px 0 44px 48px}
+.info-block{margin-bottom:30px}
+.info-block .il{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+.info-block .iv{font-size:16px;font-weight:400;line-height:1.5;color:var(--off)}
+.info-block .iv a{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+.info-block .iv .flag{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:1px;color:var(--terracotta);text-transform:uppercase;margin-left:6px}
+.map{margin-top:10px;border:1px solid var(--mid);width:100%;height:230px}
+
+/* Form */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+.field label .req{color:var(--terracotta)}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--tint);border:1px solid var(--mid);border-radius:0;
+  padding:13px 14px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;color:var(--off);
+  transition:border-color .3s var(--ease);
+}
+.field input::placeholder,.field textarea::placeholder{color:var(--ph-label)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--maroon)}
+.field textarea{resize:vertical;min-height:120px}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C97070' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.field.error input,.field.error select,.field.error textarea{border-color:var(--maroon);background:rgba(128,0,0,.14)}
+.field .err-msg{display:none;font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:1px;color:var(--terracotta);text-transform:uppercase;margin-top:6px}
+.field.error .err-msg{display:block}
+.form-actions{margin-top:8px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.form-note{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ph-label)}
+.form-success{display:none;border:1px solid var(--maroon);padding:30px 28px;background:rgba(128,0,0,.16)}
+.form-success.show{display:block}
+.form-success h3{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;color:var(--white);margin-bottom:8px}
+.form-success p{font-weight:300;color:var(--off)}
+
+/* ============================================================
+   FOOTER (tint)
+   ============================================================ */
+.footer{background:var(--tint);color:var(--off);padding:var(--2xl) clamp(20px,6vw,96px) 36px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;border-bottom:1px solid var(--line);padding-bottom:48px}
+.foot-brand p{font-weight:300;font-size:15px;max-width:40ch;margin-top:18px;color:var(--off);opacity:.82}
+.foot-col h4{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:18px}
+.foot-col a,.foot-col p{display:block;font-size:15px;margin-bottom:10px;font-weight:300;color:var(--off);transition:color .25s var(--ease)}
+.foot-col a:hover{color:var(--white)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:26px}
+.foot-bottom .dotline{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.foot-bottom .dotline .dot{color:var(--maroon)}
+.foot-bottom .topbtn{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:8px;color:var(--off)}
+.foot-bottom .topbtn:hover{color:var(--white)}
+
+/* ============================================================
+   POST-MEETING ADDITIONS (June 18)
+   nav CTA · trust strip · replay control · mobile static-hero art
+   ============================================================ */
+/* nav CTA (.nav-cta base defined in NAV block above) */
+.nav-cta{display:inline-flex;align-items:center;gap:8px}
+.nav-cta .arr{transition:transform .35s var(--ease)}
+.nav-cta:hover .arr{transform:translateX(4px)}
+
+/* mobile overlay primary catalog CTA (overrides the big .overlay a type) */
+.overlay .ov-shop{
+  font-family:'Space Grotesk',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;line-height:1;
+  background:var(--maroon);color:var(--white);padding:16px 22px;margin-top:34px;align-self:flex-start;
+  display:inline-flex;align-items:center;gap:10px;transition:background .3s var(--ease);
+}
+.overlay .ov-shop:hover{background:var(--maroon-deep)}
+.overlay .ov-shop .arr{transition:transform .3s var(--ease)}
+.overlay .ov-shop:hover .arr{transform:translateX(4px)}
+
+/* TRUST STRIP — #2A0A0A surface, Space Grotesk uppercase, maroon dot separators */
+.trust-strip{padding:18px clamp(20px,6vw,96px);display:flex;align-items:center;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;border-block:1px solid var(--line)}
+.trust-proof{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--off);white-space:nowrap}
+.trust-proof .stars{color:var(--terracotta);letter-spacing:2px;font-size:13px}
+.trust-proof .trust-rating{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:1px;color:var(--white)}
+.trust-proof a{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+.trust-points{display:flex;flex-wrap:wrap;align-items:center;list-style:none}
+.trust-points li{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--off);display:flex;align-items:center}
+.trust-points li::after{content:"\00B7";color:var(--maroon);font-weight:700;margin:0 14px}
+.trust-points li:last-child::after{content:none}
+
+/* ============================================================
+   REVEAL MOTION
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1199px){
+  .grid,.why-grid,.proc-grid,.rev-grid{grid-template-columns:repeat(2,1fr)}
+  .why-col:nth-child(2){border-right:none}
+  .proc-step:nth-child(2){border-right:none}
+  .rev-card:nth-child(2){border-right:none}
+}
+@media(max-width:880px){
+  .nav-links{display:none}
+  .burger{display:block}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-left{border-right:none;border-bottom:1px solid var(--line);padding:0 0 40px;margin-bottom:40px}
+  .contact-right{padding:0}
+  .hero-stats .stat{border-right:none;margin-right:0;padding-right:0;width:50%}
+}
+@media(max-width:680px){
+  section{padding:84px clamp(20px,6vw,40px)}
+  .grid,.why-grid,.proc-grid,.rev-grid{grid-template-columns:1fr}
+  .why-col,.proc-step,.rev-card{border-right:none;padding-right:0}
+  .form-row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:34px}
+  .who-row{grid-template-columns:50px 1fr;row-gap:14px}
+  .who-row .rl{grid-column:2;justify-self:start}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important}
+  .marquee-track{animation:none!important}
+}
+</style>
+
+<!-- Shared e-commerce + polish layer (loaded LAST so its top-bar/nav offsets win over the inline theme) -->
+<link rel="stylesheet" href="css/shop.css" />
+<link rel="stylesheet" href="css/friendly.css" />
+<!-- build ref epx-3b8e52c7f1 -->
+</head>
+<body>
+
+<!-- ============================== TOP CONTACT BAR ============================== -->
+<div class="topbar">
+  <a class="tb-item tb-phone" href="tel:+18005550142"><span class="tb-ico" aria-hidden="true">&#9742;</span> (800) 555-0142</a>
+  <span class="tb-item tb-loc">Copperline Commons, Floor 2 &middot; Fairview</span>
+  <span class="tb-spacer"></span>
+  <span class="tb-item tb-hours">Open Today &middot; 10 AM</span>
+  <a class="tb-item tb-cta" href="pages/contact.html">Contact Us</a>
+</div>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="Emberline Print Co. home">
+    <span class="monogram" data-brand-short>EP</span>
+    <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a class="navlink" href="pages/products.html">Custom Order</a>
+    <a class="navlink" href="pages/studio.html">3D Studio</a>
+    <a class="navlink" href="pages/gallery.html">Shop Designs</a>
+    <a class="navlink" href="pages/gangsheet.html">Gang Sheets</a>
+    <a class="navlink" href="pages/about.html">About</a>
+    <a class="navlink" href="pages/contact.html">Contact</a>
+    <a class="navlink" href="pages/account.html">Account</a>
+    <a class="nav-cart" href="pages/cart.html" data-cart-open aria-label="Open cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+    <a class="nav-cta" href="pages/products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- mobile overlay -->
+<div class="overlay" id="overlay">
+  <a href="pages/products.html" data-close>Custom Order</a>
+  <a href="pages/studio.html" data-close>3D Studio</a>
+  <a href="pages/gallery.html" data-close>Shop Designs</a>
+  <a href="pages/gangsheet.html" data-close>Gang Sheets</a>
+  <a href="pages/about.html" data-close>About</a>
+  <a href="pages/contact.html" data-close>Contact</a>
+  <a href="pages/account.html" data-close>Account</a>
+  <a href="pages/cart.html" data-close>Cart</a>
+  <a class="ov-shop" href="pages/products.html" data-close>Shop the Catalog <span class="arr">&rarr;</span></a>
+  <div class="ov-foot">Copperline Commons, Floor 2 · Fairview · (800) 555-0142</div>
+</div>
+
+<main>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero bg-base" id="home">
+  <!-- FRIENDLY film background (scrubs on scroll, ends on the logo). Hidden in Classic. -->
+  <div class="hero-film-wrap" aria-hidden="true">
+    <div class="hero-film-poster" style="background-image:url('assets/poster.jpg')"></div>
+    <!-- Brand resolve: the film dissolves into this EP brand composition, sitting
+         where the classic hero picture was (right side, behind the headline). -->
+    <div class="hero-brandmark">
+      <img src="assets/img/hero-brand.png" alt="Flat-lay of custom apparel: crewneck, cap, tumbler, tote and embroidered patches" />
+    </div>
+    <div class="hero-film-scrim"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="tick"></span><span class="label">Copperline Commons · Fairview</span></div>
+    <h1>Printed Bold,<br>Worn <span class="accent">Proud.</span></h1>
+    <p class="sub">Custom printing, embroidery and DTF transfers for teams, schools and businesses. Bulk and corporate orders, printed and embroidered in house on the second floor of Copperline Commons.</p>
+    <div class="hero-actions">
+      <a class="btn btn--primary" href="pages/products.html">Start a Custom Order <span class="arr">&rarr;</span></a>
+      <a class="ghost" href="pages/gallery.html">Shop ready-made designs <span class="arr">&rarr;</span></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="big"><span class="star">&#9733;</span>4.9</div>
+        <div class="cap">Customer Rating</div>
+      </div>
+      <div class="stat">
+        <div class="big"><span data-count="140">0</span></div>
+        <div class="cap">Reviews &amp; Counting</div>
+      </div>
+      <div class="stat">
+        <div class="big">10<span style="font-size:18px">AM</span></div>
+        <div class="cap">Opens Daily</div>
+      </div>
+      <div class="stat">
+        <div class="big">FL2</div>
+        <div class="cap">Copperline Commons</div>
+      </div>
+    </div>
+  </div>
+  <!-- FRIENDLY: scroll hint (hidden in Classic) -->
+  <div class="hero-scrollcue" aria-hidden="true"><span>Scroll to explore</span> &darr;</div>
+</section>
+
+<!-- ===== VALUE STRIP — what teams and businesses get (rating lives once, in the hero) ===== -->
+<section class="trust-strip bg-tint" aria-label="What teams and businesses get from us">
+  <ul class="trust-points">
+    <li>Fast Turnaround</li>
+    <li>Personal Service</li>
+    <li>Printed &amp; Embroidered In House</li>
+    <li>Bulk, Team &amp; Corporate Orders</li>
+    <li>Copperline Commons, Floor 2</li>
+  </ul>
+</section>
+
+<!-- ============================== MARQUEE (seamless, ultrawide-safe) ==============================
+     Each item is an independent link: hover/focus pauses the scroll, and a
+     click jumps to that product category (or the relevant page). -->
+<nav class="marquee" aria-label="Shop by category">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-group">
+      <a class="marquee-link" href="pages/products.html?service=printing&amp;cat=tshirts">Custom Tees</a>
+      <a class="marquee-link" href="pages/products.html?service=printing&amp;cat=hoodies">Hoodies</a>
+      <a class="marquee-link" href="pages/products.html?service=embroidery&amp;cat=hats">Embroidered Hats</a>
+      <a class="marquee-link" href="pages/products.html?service=printing&amp;cat=tumblers">Tumblers</a>
+      <a class="marquee-link" href="pages/products.html?service=printing&amp;cat=totes">Tote Bags</a>
+      <a class="marquee-link" href="pages/products.html?service=dtf&amp;cat=transfers">DTF Transfers</a>
+      <a class="marquee-link" href="pages/products.html?service=embroidery&amp;cat=patches">Patches</a>
+      <a class="marquee-link" href="pages/gangsheet.html">Gang Sheets</a>
+      <a class="marquee-link" href="pages/contact.html">Team Orders</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================== CATALOG (#catalog) ============================== -->
+<section class="catalog bg-tint" id="catalog">
+  <div class="cat-head reveal">
+    <div>
+      <div class="eyebrow"><span class="tick"></span><span class="label">The Catalog</span></div>
+      <h2>What We <span class="accent">Print.</span></h2>
+    </div>
+    <p>Screen printing, embroidery and DTF transfers across tees, hoodies, hats, drinkware and totes. Built for teams, schools and businesses, at any quantity. Tap a category to filter.</p>
+  </div>
+
+  <div class="tabs reveal" role="group" aria-label="Filter products by category">
+    <button class="tab" data-filter="all" aria-pressed="true">All</button>
+    <button class="tab" data-filter="tshirts" aria-pressed="false">T-Shirts</button>
+    <button class="tab" data-filter="hoodies" aria-pressed="false">Hoodies</button>
+    <button class="tab" data-filter="hats" aria-pressed="false">Hats</button>
+    <button class="tab" data-filter="tumblers" aria-pressed="false">Tumblers</button>
+    <button class="tab" data-filter="totes" aria-pressed="false">Tote Bags</button>
+    <button class="tab" data-filter="embroidery" aria-pressed="false">Embroidery</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <a class="tile reveal" data-cat="tshirts" href="pages/products.html">
+      <div class="tile-art"><img src="assets/products/tee-cream.svg" alt="Custom printed t-shirt" loading="lazy"></div>
+      <span class="pill tile-tag">Best Seller</span>
+      <div class="tile-meta"><span class="tile-name">Custom T-Shirts</span><span class="price">From $24</span></div>
+    </a>
+    <a class="tile reveal" data-cat="hoodies" href="pages/products.html">
+      <div class="tile-art"><img src="assets/products/hoodie-black.svg" alt="Custom hoodie" loading="lazy"></div>
+      <div class="tile-meta"><span class="tile-name">Hoodies &amp; Crews</span><span class="price">From $48</span></div>
+    </a>
+    <a class="tile reveal" data-cat="hats" href="pages/products.html">
+      <div class="tile-art"><img src="assets/products/cap-maroon.svg" alt="Custom embroidered hat" loading="lazy"></div>
+      <span class="pill tile-tag">Embroidered</span>
+      <div class="tile-meta"><span class="tile-name">Custom Hats</span><span class="price">From $20</span></div>
+    </a>
+    <a class="tile reveal" data-cat="tumblers" href="pages/products.html">
+      <div class="tile-art"><img src="assets/products/tumbler-maroon.svg" alt="Custom tumbler and drinkware" loading="lazy"></div>
+      <div class="tile-meta"><span class="tile-name">Tumblers &amp; Drinkware</span><span class="price">From $18</span></div>
+    </a>
+    <a class="tile reveal" data-cat="totes" href="pages/products.html">
+      <div class="tile-art"><img src="assets/products/tote-cream.svg" alt="Custom canvas tote bag" loading="lazy"></div>
+      <div class="tile-meta"><span class="tile-name">Tote Bags</span><span class="price">From $19</span></div>
+    </a>
+    <a class="tile reveal" data-cat="embroidery" href="pages/products.html">
+      <div class="tile-art"><img src="assets/products/beanie-black.svg" alt="Custom embroidery work" loading="lazy"></div>
+      <span class="pill tile-tag">Custom</span>
+      <div class="tile-meta"><span class="tile-name">Embroidery Work</span><span class="price">From $20</span></div>
+    </a>
+  </div>
+
+  <div class="cat-prompt reveal">
+    <p>Don't see what you need? We print on almost anything. Bring the idea, we will figure out the rest.</p>
+  </div>
+</section>
+
+<!-- WHY EP value props relocated to the top .trust-strip (per June 18 meeting:
+     social proof + value props are now the first thing a visitor reads). -->
+
+<!-- ============================== TERRACOTTA CTA BAND ============================== -->
+<section class="cta-band bg-terracotta cta-band--art">
+  <div class="cta-band__text">
+    <div class="eyebrow reveal"><span class="tick"></span><span class="label">Custom Order</span></div>
+    <h2 class="reveal">Make It Yours.</h2>
+    <p class="reveal">Got a team roster, a company logo, a school event or a bulk deadline? Send it over and we will turn it around clean, on time and on brand.</p>
+    <div class="reveal"><a class="btn btn--primary" href="pages/products.html">Start a Bulk Order <span class="arr">&rarr;</span></a></div>
+  </div>
+  <div class="cta-band__art reveal" aria-hidden="true">
+    <img src="assets/img/sample-design-1.png" alt="Sample custom print design from Emberline Print Co." loading="lazy" />
+  </div>
+</section>
+
+<!-- ============================== PROCESS (base) ============================== -->
+<section class="proc bg-base">
+  <h2 class="reveal">Four Steps,<br>No <span class="accent">Friction.</span></h2>
+  <div class="proc-grid">
+    <div class="proc-step reveal">
+      <div class="pn">Step 01</div>
+      <h3>Order</h3>
+      <p>Send your idea, your file or just a rough sketch. We take it from there.</p>
+    </div>
+    <div class="proc-step reveal">
+      <div class="pn">Step 02</div>
+      <h3>Design</h3>
+      <p>We mock it up and confirm sizes, colors and placement with you.</p>
+    </div>
+    <div class="proc-step reveal">
+      <div class="pn">Step 03</div>
+      <h3>Print</h3>
+      <p>Pressed, printed or stitched in house with a close eye on quality.</p>
+    </div>
+    <div class="proc-step reveal">
+      <div class="pn">Step 04</div>
+      <h3>Deliver</h3>
+      <p>Pick up at the shop or arrange delivery. Done and worn.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== REVIEWS (maroon mid) ============================== -->
+<section class="reviews bg-mid">
+  <div class="rev-head reveal">
+    <h2>What Fairview<br>Is <span class="accent" style="color:var(--terracotta)">Saying.</span></h2>
+  </div>
+
+  <div class="rev-grid">
+    <div class="rev-card reveal">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>"Brought a rough pencil sketch for our league tees and they made it look official. The print quality honestly surprised the whole team."</blockquote>
+      <div class="whoami">
+        <span class="av">D</span>
+        <div class="meta"><strong>Dana R.</strong><span>Demo review · 2 months ago</span></div>
+      </div>
+    </div>
+    <div class="rev-card reveal">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>"Needed twenty hoodies for a school trip on five days' notice. They were done early, stitched clean, and everyone wanted a second one."</blockquote>
+      <div class="whoami">
+        <span class="av">M</span>
+        <div class="meta"><strong>Marcus T.</strong><span>Demo review · 3 weeks ago</span></div>
+      </div>
+    </div>
+    <div class="rev-card reveal">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>"They matched our cafe colors exactly and the totes still look brand new after a full season at the market."</blockquote>
+      <div class="whoami">
+        <span class="av">P</span>
+        <div class="meta"><strong>Priya S.</strong><span>Demo review · 6 months ago</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rev-foot reveal">
+    <a class="ghost" href="#" target="_blank" rel="noopener">More customer stories <span class="arr">&rarr;</span></a>
+    <a class="btn btn--outline" href="pages/contact.html">Be the Next Review <span class="arr">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- ============================== VISIT / NAVIGATE (concise CTA -> full contact page) ============================== -->
+<section class="visit-cta bg-base" id="visit">
+  <div class="visit-cta__text reveal">
+    <div class="eyebrow"><span class="tick"></span><span class="label">Visit / Order</span></div>
+    <h2>Come Find Us,<br>or Start <span class="accent">Online.</span></h2>
+    <p class="lead">Buy online in a few clicks, or send a custom or bulk order and hear back within 24 hours. We are on the second floor of Copperline Commons, near the north atrium.</p>
+    <div class="visit-cta__actions">
+      <a class="btn btn--primary" href="pages/contact.html">Start an Order <span class="arr">&rarr;</span></a>
+      <a class="ghost" href="tel:+18005550142">Call or text (800) 555-0142 <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+
+  <!-- Navigate: clickable address opens Maps; the button opens driving directions -->
+  <div class="navigate-card reveal">
+    <a class="navigate-card__addr" href="#" target="_blank" rel="noopener">
+      <span class="il">Copperline Commons &middot; Floor 2</span>
+      <span class="av">214 Copperline Commons<br>Fairview</span>
+      <span class="tap">Tap to open in Maps</span>
+    </a>
+    <a class="navigate-btn" href="#" target="_blank" rel="noopener">
+      <span class="navigate-btn__pin" aria-hidden="true">&#9906;</span>
+      <span class="navigate-btn__txt"><b>Navigate to the Shop</b><small>Open directions in Maps</small></span>
+      <span class="arr">&rarr;</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="monogram" data-brand-short>EP</span>
+        <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+      </div>
+      <p>Custom printing, embroidery and DTF transfers inside Copperline Commons, Fairview. Tees, hoodies, hats, drinkware and totes for teams, schools and businesses, made in house.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <a href="pages/products.html">Custom Order</a>
+      <a href="pages/gallery.html">Shop Designs</a>
+      <a href="pages/contact.html">Contact</a>
+    </div>
+    <div class="foot-col">
+      <h4>Visit</h4>
+      <p>214 Copperline Commons<br>Floor 2, Fairview</p>
+      <a href="tel:+18005550142">(800) 555-0142</a>
+      <a href="https://www.emberlineprint.example" target="_blank" rel="noopener">emberlineprint.example</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="dotline">
+      <span>&copy; 2026 <span data-brand>Emberline Print Co.</span></span><span class="dot">&middot;</span>
+      <span>emberlineprint.example</span><span class="dot">&middot;</span>
+      <span>Fairview</span>
+    </div>
+    <a class="topbtn" href="#home">Back to Top <span>&uarr;</span></a>
+  </div>
+</footer>
+
+<!-- Single source of truth for the brand wordmark (final name pending client confirmation) -->
+<script src="js/brand.js"></script>
+
+<!-- Demo e-commerce layer (browser localStorage only; nothing leaves the page) -->
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/account.js"></script>
+
+<script>
+/* ---------- Sticky nav: always visible; only gains a solid background on scroll ---------- */
+const nav = document.getElementById('nav');
+let navTicking = false;
+const updateNav = () => {
+  const y = Math.max(0, window.scrollY);
+  nav.classList.toggle('nav--solid', y > 60);
+  nav.classList.remove('nav--hidden');              // nav never hides / translates off-screen
+  navTicking = false;
+};
+const onScroll = () => {
+  if (navTicking) return;
+  navTicking = true;
+  window.requestAnimationFrame(updateNav);
+};
+updateNav();
+window.addEventListener('scroll', onScroll, {passive:true});
+
+/* ---------- Offerings banner: seamless, ultrawide-safe infinite loop ----------
+   Two identical groups sit side by side and the track scrolls by exactly one
+   group width (-50%), so the loop never gaps regardless of screen width. The
+   first group is padded with repeats until it is wider than the viewport, which
+   is what fixes the "it just ends" break on ultrawide (32:9) displays. */
+(function(){
+  const track = document.getElementById('marqueeTrack');
+  if (!track) return;
+  const reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const firstGroup = track.querySelector('.marquee-group');
+  if (!firstGroup) return;
+  const baseItems = Array.from(firstGroup.children).map(n => n.cloneNode(true));
+  const PX_PER_SEC = 55;                                   // calm, steady speed
+  // Duplicated items are decorative echoes: hide them from AT + the tab order
+  // so only the first real set of links is announced and focusable.
+  function hide(node){
+    node.setAttribute('aria-hidden', 'true');
+    node.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+  }
+  function build(){
+    const g1 = document.createElement('div');
+    g1.className = 'marquee-group';
+    baseItems.forEach(it => g1.appendChild(it.cloneNode(true)));   // first set: real, focusable
+    track.replaceChildren(g1);
+    let guard = 0;
+    while (g1.getBoundingClientRect().width < window.innerWidth && guard++ < 40){
+      baseItems.forEach(it => { const c = it.cloneNode(true); c.setAttribute('aria-hidden','true'); c.setAttribute('tabindex','-1'); g1.appendChild(c); });
+    }
+    const g2 = g1.cloneNode(true); hide(g2);               // second identical group (decorative)
+    track.appendChild(g2);
+    const groupW = g1.getBoundingClientRect().width;
+    track.style.animationDuration = Math.max(20, groupW / PX_PER_SEC) + 's';
+  }
+  build();
+  if (reduceM) track.style.animation = 'none';
+  let t;
+  window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(build, 200); }, {passive:true});
+})();
+
+/* ---------- Mobile menu ---------- */
+const burger = document.getElementById('burger');
+const overlay = document.getElementById('overlay');
+const toggleMenu = (open) => {
+  overlay.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+burger.addEventListener('click', () => toggleMenu(!overlay.classList.contains('open')));
+overlay.querySelectorAll('[data-close]').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+
+/* ---------- IntersectionObserver scroll reveals (with stagger) ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+  });
+}, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('#grid .tile').forEach((t, i) => { t.style.transitionDelay = (i % 3) * 0.08 + 's'; });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+/* ---------- Catalog filter ---------- */
+const tabs = document.querySelectorAll('.tab');
+const tiles = document.querySelectorAll('#grid .tile');
+tabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.setAttribute('aria-pressed', 'false'));
+    tab.setAttribute('aria-pressed', 'true');
+    const f = tab.dataset.filter;
+    tiles.forEach(tile => tile.classList.toggle('hidden', !(f === 'all' || tile.dataset.cat === f)));
+  });
+});
+
+/* ---------- Count-up for the review stat ---------- */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const counter = document.querySelector('[data-count]');
+if (counter){
+  const target = +counter.dataset.count;
+  if (reduce){ counter.textContent = target; }
+  else {
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const start = performance.now(), dur = 1300;
+        const tick = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          counter.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        co.unobserve(e.target);
+      });
+    }, {threshold:0.6});
+    co.observe(counter);
+  }
+}
+
+/* (The order-inquiry form now lives on its own page: pages/contact.html.) */
+
+/* Hero background: rests on the poster art + brand composition.
+   (The animated intro film is not part of this showcase build.) */
+(function(){
+  var home = document.getElementById('home');
+  if (!home) return;
+  home.classList.add('film-active', 'hero-ended');
+})();
+
+</script>
+</body>
+</html>

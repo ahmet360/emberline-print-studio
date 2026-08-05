@@ -1,0 +1,141 @@
+/* ============================================================
+   EMBERLINE PRINT CO. — DESIGN CANVAS (design.html only)
+   Page-specific styles. Shared theme/nav/buttons live in styles.css.
+   ============================================================ */
+
+/* ---- Header bar (below the fixed nav) ---- */
+.design-bar{
+  position:sticky;top:var(--nav-h);z-index:40;
+  background:var(--tint);min-height:56px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 clamp(16px,4vw,40px);border-bottom:1px solid var(--line);
+}
+.design-bar .back{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);display:inline-flex;align-items:center;gap:8px;transition:color .25s var(--ease)}
+.design-bar .back:hover{color:var(--terracotta)}
+.design-bar .bar-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(20px,2.4vw,28px);letter-spacing:1.5px;color:var(--white);text-transform:uppercase;text-align:center;flex:1}
+.design-bar .btn{padding:11px 20px;font-size:12px}
+
+/* ---- Two-column layout ---- */
+.design-layout{display:grid;grid-template-columns:1fr 360px;min-height:calc(100vh - var(--nav-h) - 57px)}
+
+/* ---- Canvas (left) ---- */
+.canvas-col{background:var(--canvas);position:relative;display:grid;place-items:center;padding:clamp(24px,5vw,64px) clamp(16px,4vw,48px);overflow:hidden}
+.canvas-stage{position:relative;width:min(560px,90%);aspect-ratio:1/1;display:grid;place-items:center}
+.mockup{position:absolute;inset:0;display:grid;place-items:center}
+.mockup svg{width:100%;height:100%;overflow:visible}
+.mockup .silhouette{transition:fill .3s var(--ease)}
+
+/* print area: dashed rect that clips the placed art */
+.print-area{
+  position:absolute;border:1px dashed var(--maroon);overflow:hidden;
+  background:rgba(128,0,0,.04);
+}
+.pa-label{
+  position:absolute;left:0;top:-20px;
+  font-family:'Space Grotesk',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);white-space:nowrap;
+}
+.art{
+  position:absolute;top:50%;left:50%;max-width:none;
+  transform:translate(-50%,-50%) scale(1);transform-origin:center center;
+  user-select:none;-webkit-user-drag:none;pointer-events:auto;cursor:grab;touch-action:none;
+}
+.print-area.has-art{cursor:grab}
+.art.dragging{cursor:grabbing}
+.canvas-hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ph-label)}
+
+/* ---- Controls panel (right) ---- */
+.controls{background:var(--base);width:100%;border-left:1px solid var(--mid);overflow-y:auto}
+.ctrl-section{padding:22px clamp(18px,2.2vw,24px);border-bottom:.5px solid var(--mid)}
+.ctrl-section h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:var(--white);margin-bottom:16px}
+.field-label{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:12px;display:block}
+.field-block{margin-bottom:18px}
+.field-block:last-child{margin-bottom:0}
+
+/* selected artwork preview */
+.thumb-preview{display:none;align-items:center;gap:12px;margin-top:14px}
+.thumb-preview.show{display:flex}
+.thumb-preview .tp-img{width:54px;height:54px;flex:none;display:block;background:var(--tint) center/cover no-repeat;border:.5px solid var(--mid)}
+.thumb-preview .tp-name{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.5px;color:var(--off);word-break:break-all;flex:1}
+
+/* align buttons */
+.align-row{display:flex;gap:10px}
+.align-btn{
+  flex:1;background:var(--tint);border:.5px solid var(--mid);border-radius:0;padding:12px 6px;
+  display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--off);
+  transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease);
+}
+.align-btn:hover{border-color:var(--maroon)}
+.align-btn.active{background:var(--maroon);color:var(--white);border-color:transparent}
+.align-btn svg{width:18px;height:18px}
+.align-btn span{font-family:'Space Grotesk',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+
+/* scale slider */
+.scale-val{font-family:'Space Grotesk',monospace;font-size:11px;color:var(--off);float:right}
+input[type=range].scale{
+  -webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--mid);outline:none;margin-top:4px;
+}
+input[type=range].scale::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:var(--maroon);cursor:pointer;border:2px solid var(--off)}
+input[type=range].scale::-moz-range-thumb{width:18px;height:18px;border:2px solid var(--off);border-radius:50%;background:var(--maroon);cursor:pointer}
+
+/* notes */
+textarea.notes{
+  width:100%;min-height:88px;resize:vertical;
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:300;font-size:14px;color:var(--off);
+  background:var(--tint);border:.5px solid var(--mid);border-radius:0;padding:12px;line-height:1.5;
+  transition:border-color .25s var(--ease);
+}
+textarea.notes::placeholder{color:var(--ph-label)}
+textarea.notes:focus{outline:none;border:1px solid var(--maroon)}
+.char-count{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.5px;color:var(--rose);text-align:right;margin-top:8px}
+
+/* order summary */
+.summary-row{display:flex;justify-content:space-between;gap:12px;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;padding:7px 0;color:var(--off)}
+.summary-row .s-key{color:var(--muted);font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.summary-row .s-val{color:var(--white);text-align:right}
+.summary-total{display:flex;justify-content:space-between;align-items:baseline;border-top:.5px solid var(--mid);margin-top:10px;padding-top:14px}
+.summary-total .s-key{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}
+.summary-total .s-price{font-family:'Space Grotesk',monospace;font-weight:500;font-size:20px;color:var(--white)}
+.summary-note{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.5px;color:var(--rose);margin-top:10px;line-height:1.5}
+.submit-wrap{padding:22px clamp(18px,2.2vw,24px)}
+.submit-wrap .btn{width:100%;justify-content:center}
+
+/* color swatch row needs a small caption mapping */
+.swatch-caption{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:12px}
+
+/* ---- Submit success state ---- */
+.success-state{display:none;padding:clamp(40px,6vw,64px) clamp(18px,2.4vw,28px);text-align:left}
+.success-state.show{display:block}
+.success-state .ok-tick{width:46px;height:46px;border:1.5px solid var(--maroon);display:grid;place-items:center;color:var(--maroon);margin-bottom:22px}
+.success-state h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,60px);letter-spacing:1.5px;color:var(--white);line-height:.95}
+.success-state p{font-family:'Bricolage Grotesque',sans-serif;font-weight:300;font-size:15px;color:var(--off);opacity:.9;margin-top:16px;max-width:36ch}
+.success-state .ghost{margin-top:26px}
+
+/* ---- No-product state ---- */
+.no-product{min-height:calc(100vh - var(--nav-h));display:grid;place-content:center;justify-items:start;text-align:left;padding:clamp(40px,8vw,120px) clamp(20px,6vw,96px);background:var(--base)}
+.no-product .tag{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:18px}
+.no-product h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,7vw,84px);letter-spacing:1.5px;color:var(--white);line-height:.92;max-width:14ch}
+.no-product p{font-family:'Bricolage Grotesque',sans-serif;font-weight:300;font-size:17px;color:var(--off);opacity:.85;margin-top:16px;max-width:42ch}
+.no-product .actions{margin-top:30px}
+
+/* ---- Responsive ---- */
+@media(max-width:980px){
+  .design-layout{grid-template-columns:1fr}
+  .controls{border-left:none;border-top:1px solid var(--mid)}
+  .canvas-col{min-height:60vh}
+  .design-bar .bar-title{font-size:20px}
+}
+@media(max-width:560px){
+  .design-bar{flex-wrap:wrap;padding:10px 16px;gap:10px}
+  .design-bar .bar-title{order:3;flex-basis:100%;text-align:left}
+}
+
+
+/* ============================================================
+   Demo artwork picker (showcase build — replaces the upload dropzone)
+   ============================================================ */
+.art-pick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.art-pick{background:var(--tint);border:1px solid var(--line);padding:10px;cursor:pointer;transition:border-color .25s var(--ease),transform .2s var(--ease)}
+.art-pick:hover{border-color:var(--rose);transform:translateY(-2px)}
+.art-pick.active{border-color:var(--maroon);background:var(--mid)}
+.art-pick img{width:100%;aspect-ratio:1/1;display:block}
+.art-pick-note{font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:10px;line-height:1.6}

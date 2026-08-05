@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Account — Emberline Print Co.</title>
+<meta name="description" content="Sign in to see your Emberline Print Co. orders, saved designs and order status." />
+<meta name="theme-color" content="#1A0A0A" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23800000'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='15' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EEP%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<link rel="stylesheet" href="../css/shop.css" />
+</head>
+<body>
+<div class="page-fade"></div>
+<div class="top-loader"></div>
+
+<!-- ============================== TOP CONTACT BAR ============================== -->
+<div class="topbar">
+  <a class="tb-item tb-phone" href="tel:+18005550142"><span class="tb-ico" aria-hidden="true">&#9742;</span> (800) 555-0142</a>
+  <span class="tb-item tb-loc">Copperline Commons, Floor 2 &middot; Fairview</span>
+  <span class="tb-spacer"></span>
+  <span class="tb-item tb-hours">Open Today &middot; 10 AM</span>
+  <a class="tb-item tb-cta" href="contact.html">Contact Us</a>
+</div>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="../index.html#home" aria-label="Emberline Print Co. home">
+    <span class="monogram" data-brand-short>EP</span>
+    <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a class="navlink" data-route="products" href="products.html">Custom Order</a>
+    <a class="navlink" data-route="studio" href="studio.html">3D Studio</a>
+    <a class="navlink" data-route="gallery" href="gallery.html">Shop Designs</a>
+    <a class="navlink" data-route="gangsheet" href="gangsheet.html">Gang Sheets</a>
+    <a class="navlink" data-route="about" href="about.html">About</a>
+    <a class="navlink" data-route="contact" href="contact.html">Contact</a>
+    <a class="navlink" data-route="account" href="account.html">Account</a>
+    <a class="nav-cart" href="cart.html" data-cart-open aria-label="Open cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+    <a class="nav-cta" href="products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div class="overlay" id="overlay">
+  <a data-route="products" href="products.html">Custom Order</a>
+  <a data-route="studio" href="studio.html">3D Studio</a>
+  <a data-route="gallery" href="gallery.html">Shop Designs</a>
+  <a data-route="gangsheet" href="gangsheet.html">Gang Sheets</a>
+  <a data-route="about" href="about.html">About</a>
+  <a data-route="contact" href="contact.html">Contact</a>
+  <a data-route="account" href="account.html">Account</a>
+  <a href="cart.html">Cart</a>
+  <a class="ov-shop" href="products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  <div class="ov-foot">Copperline Commons, Floor 2 · Fairview · (800) 555-0142</div>
+</div>
+
+<main class="app-main">
+  <section class="page-head bg-mid">
+    <p class="tag">My Account</p>
+    <h1>Your Orders.</h1>
+    <p class="sub">Sign in to see past orders, the artwork you placed, and where each order stands. This is a demo account stored only on this device.</p>
+  </section>
+
+  <section class="account-page" id="accountRoot">
+
+    <!-- Logged out -->
+    <div id="acctLogin">
+      <div class="acct-login-grid">
+        <div class="acct-hero reveal">
+          <span class="acct-hero__ink" aria-hidden="true"></span>
+          <span class="monogram acct-hero__mono">EP</span>
+          <p class="acct-hero__k">Members</p>
+          <h2 class="acct-hero__h">Track every order. Reorder in a tap.</h2>
+          <ul class="acct-perks">
+            <li>See past orders and the artwork you placed</li>
+            <li>Follow each order from received to ready</li>
+            <li>Reorder team sets in seconds</li>
+          </ul>
+        </div>
+        <form class="acct-login reveal" id="acctLoginForm" novalidate>
+          <h3 class="acct-login__title">Sign In</h3>
+          <div class="field">
+            <label for="acctName">Name</label>
+            <input type="text" id="acctName" name="name" autocomplete="name" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="acctEmail">Email <span class="req">*</span></label>
+            <input type="email" id="acctEmail" name="email" autocomplete="email" placeholder="you@email.com" required />
+          </div>
+          <button class="btn btn--primary" type="submit">Sign In <span class="arr">&rarr;</span></button>
+          <p class="acct-note">Demo sign-in &middot; no password needed. Orders you place in this demo are saved to this browser and linked to your email.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Logged in -->
+    <div id="acctDash" style="display:none">
+      <div class="acct-bar">
+        <div class="who">
+          <strong id="acctWhoName">Account</strong>
+          <span id="acctWhoEmail"></span>
+        </div>
+        <button class="btn btn--outline" id="acctLogout" type="button">Sign Out</button>
+      </div>
+      <div class="orders" id="acctOrders"></div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="monogram" data-brand-short>EP</span>
+        <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+      </div>
+      <p>Custom printing, embroidery and DTF transfers inside Copperline Commons, Fairview.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <a href="products.html">Custom Order</a>
+      <a href="gallery.html">Shop Designs</a>
+      <a href="cart.html">Cart</a>
+      <a data-route="contact" href="contact.html">Contact</a>
+    </div>
+    <div class="foot-col">
+      <h4>Visit</h4>
+      <p>214 Copperline Commons<br>Floor 2, Fairview</p>
+      <a href="tel:+18005550142">(800) 555-0142</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="dotline"><span>&copy; 2026 <span data-brand>Emberline Print Co.</span></span></div>
+    <a class="topbtn" href="../index.html#home">Back to Home <span>&uarr;</span></a>
+  </div>
+</footer>
+
+<script src="../js/brand.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/account.js"></script>
+</body>
+</html>

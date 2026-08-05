@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Demo artwork: bolt shield">
+<path d="M120,16 L204,44 L204,120 C204,172 168,206 120,224 C72,206 36,172 36,120 L36,44 Z"
+      fill="none" stroke="#EDE3D4" stroke-width="8" stroke-linejoin="round"/>
+<path d="M120,34 L188,57 L188,120 C188,162 160,190 120,206 C80,190 52,162 52,120 L52,57 Z"
+      fill="#5C1010"/>
+<path d="M134,58 L92,126 L116,126 L104,182 L152,106 L126,106 Z" fill="#E8C9A8"/>
+</svg>

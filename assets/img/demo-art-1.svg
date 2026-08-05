@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Demo artwork: sun ridge roundel">
+<g fill="none" stroke="#E8C9A8" stroke-width="5">
+  <circle cx="120" cy="120" r="104"/>
+  <circle cx="120" cy="120" r="88" stroke-width="2.5"/>
+</g>
+<g stroke="#C97070" stroke-width="6" fill="none" stroke-linecap="round">
+  <circle cx="120" cy="104" r="26" fill="#C97070" stroke="none"/>
+  <path d="M120,62 L120,50 M152,72 L160,64 M88,72 L80,64 M162,104 L174,104 M66,104 L78,104"/>
+</g>
+<path d="M48,152 L86,116 L112,142 L146,108 L192,152 Z" fill="#E8C9A8"/>
+<path d="M48,152 L192,152" stroke="#E8C9A8" stroke-width="6" stroke-linecap="round"/>
+<text x="120" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" letter-spacing="4" fill="#E8C9A8">EMBER RIDGE</text>
+<text x="120" y="206" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" letter-spacing="6" fill="#C97070">EST. 2026</text>
+</svg>

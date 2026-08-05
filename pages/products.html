@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Products — Emberline Print Co. · Custom Apparel, Copperline Commons</title>
+<meta name="description" content="Pick a product to customize: t-shirts, hoodies, embroidered hats, tumblers and tote bags. Bring your design, we handle the rest. Emberline Print Co., Copperline Commons, Fairview." />
+<meta name="theme-color" content="#1A0A0A" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23800000'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='15' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EEP%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<link rel="stylesheet" href="../css/shop.css" />
+</head>
+<body>
+<div class="page-fade"></div>
+<div class="top-loader"></div>
+
+<!-- ============================== TOP CONTACT BAR ============================== -->
+<div class="topbar">
+  <a class="tb-item tb-phone" href="tel:+18005550142"><span class="tb-ico" aria-hidden="true">&#9742;</span> (800) 555-0142</a>
+  <span class="tb-item tb-loc">Copperline Commons, Floor 2 &middot; Fairview</span>
+  <span class="tb-spacer"></span>
+  <span class="tb-item tb-hours">Open Today &middot; 10 AM</span>
+  <a class="tb-item tb-cta" href="contact.html">Contact Us</a>
+</div>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="../index.html#home" aria-label="Emberline Print Co. home">
+    <span class="monogram" data-brand-short>EP</span>
+    <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a class="navlink" data-route="products" href="products.html">Custom Order</a>
+    <a class="navlink" data-route="studio" href="studio.html">3D Studio</a>
+    <a class="navlink" data-route="gallery" href="gallery.html">Shop Designs</a>
+    <a class="navlink" data-route="gangsheet" href="gangsheet.html">Gang Sheets</a>
+    <a class="navlink" data-route="about" href="about.html">About</a>
+    <a class="navlink" data-route="contact" href="contact.html">Contact</a>
+    <a class="navlink" data-route="account" href="account.html">Account</a>
+    <a class="nav-cart" href="cart.html" data-cart-open aria-label="Open cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+    <a class="nav-cta" href="products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- mobile overlay -->
+<div class="overlay" id="overlay">
+  <a data-route="products" href="products.html">Custom Order</a>
+  <a data-route="studio" href="studio.html">3D Studio</a>
+  <a data-route="gallery" href="gallery.html">Shop Designs</a>
+  <a data-route="gangsheet" href="gangsheet.html">Gang Sheets</a>
+  <a data-route="about" href="about.html">About</a>
+  <a data-route="contact" href="contact.html">Contact</a>
+  <a data-route="account" href="account.html">Account</a>
+  <a href="cart.html">Cart</a>
+  <a class="ov-shop" href="products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  <div class="ov-foot">Copperline Commons, Floor 2 · Fairview · (800) 555-0142</div>
+</div>
+
+<main class="app-main">
+
+  <!-- ===== Page header (burgundy) ===== -->
+  <section class="page-head bg-mid page-head--art">
+    <div class="tag">The Catalog</div>
+    <h1>What Are We Making?</h1>
+    <p class="sub">Choose your decoration method, pick a product, and place your artwork. Built for teams, schools and businesses, at any quantity.</p>
+    <div class="head-tabs">
+      <a class="head-tab active" href="products.html">Customize Yours</a>
+      <a class="head-tab" href="gallery.html">Shop Designs</a>
+    </div>
+  </section>
+
+  <!-- ===== Service selector: Printing / Embroidery / DTF =====
+       Top-level organizer (post June 18 meeting). Chosen over three stacked
+       sections because it maps onto the existing single-grid + filter JS and
+       keeps the per-card design-canvas flow untouched: picking a service just
+       adds a `service` dimension to the filter. Product categories nest under
+       the active service; embroidery is given a distinct sandstone/stitch look. -->
+  <div class="service-bar" id="serviceBar" role="tablist" aria-label="Decoration service">
+    <button class="service-card active" type="button" role="tab" aria-selected="true" data-service="printing">
+      <span class="service-name">Printing</span>
+      <span class="service-desc">Screen &amp; UV prints. Bold, durable color for team and event runs.</span>
+    </button>
+    <button class="service-card service-card--emb" type="button" role="tab" aria-selected="false" data-service="embroidery">
+      <span class="service-tag">Stitched</span>
+      <span class="service-name">Embroidery</span>
+      <span class="service-desc">Threaded logos on caps, beanies and apparel. The premium corporate finish.</span>
+    </button>
+    <button class="service-card" type="button" role="tab" aria-selected="false" data-service="dtf">
+      <span class="service-name">DTF Transfers</span>
+      <span class="service-desc">Direct-to-film. Full-color detail and fine gradients, at any quantity.</span>
+    </button>
+  </div>
+
+  <!-- ===== Active-service identity (updated by products.js) ===== -->
+  <div class="svc-intro" aria-live="polite">
+    <h2 class="svc-intro__name" id="svcIntroName">Printing</h2>
+    <p class="svc-intro__blurb" id="svcIntroBlurb"></p>
+  </div>
+
+  <!-- ===== Category filter strip (nested under the active service; rendered by products.js) ===== -->
+  <div class="filter-strip">
+    <div class="filter-row" id="catFilter" role="tablist" aria-label="Product categories"></div>
+  </div>
+
+  <!-- Active-category one-liner (updated by products.js) -->
+  <p class="cat-blurb" id="catBlurb"></p>
+
+  <!-- ===== Size filter row (apparel only) ===== -->
+  <div class="size-row" id="sizeRow">
+    <span class="size-label">Size</span>
+    <button class="size-pill" type="button" data-size="XS">XS</button>
+    <button class="size-pill" type="button" data-size="S">S</button>
+    <button class="size-pill" type="button" data-size="M">M</button>
+    <button class="size-pill" type="button" data-size="L">L</button>
+    <button class="size-pill" type="button" data-size="XL">XL</button>
+    <button class="size-pill" type="button" data-size="XXL">XXL</button>
+  </div>
+
+  <!-- ===== Product grid ===== -->
+  <div class="card-grid vibrant" id="productGrid" aria-live="polite"></div>
+
+  <!-- ===== Bottom note band ===== -->
+  <div class="note-band">
+    <p>Don't see what you need? We print on almost anything.</p>
+    <a class="ghost" href="contact.html">Contact us about a custom request <span class="arr">&rarr;</span></a>
+  </div>
+
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="monogram" data-brand-short>EP</span>
+        <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+      </div>
+      <p>Custom printing, embroidery and DTF transfers inside Copperline Commons, Fairview. Tees, hoodies, hats, drinkware and totes for teams, schools and businesses, made in house.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <a href="products.html">Custom Order</a>
+      <a href="gallery.html">Shop Designs</a>
+      <a data-route="contact" href="contact.html">Contact</a>
+    </div>
+    <div class="foot-col">
+      <h4>Visit</h4>
+      <p>214 Copperline Commons<br>Floor 2, Fairview</p>
+      <a href="tel:+18005550142">(800) 555-0142</a>
+      <a href="https://www.emberlineprint.example" target="_blank" rel="noopener">emberlineprint.example</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="dotline">
+      <span>&copy; 2026 <span data-brand>Emberline Print Co.</span></span><span class="dot">&middot;</span>
+      <span>emberlineprint.example</span><span class="dot">&middot;</span>
+      <span>V1 Mockup</span>
+    </div>
+    <a class="topbtn" href="../index.html#home">Back to Home <span>&uarr;</span></a>
+  </div>
+</footer>
+
+<script src="../js/brand.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/account.js"></script>
+<script src="../js/products.js"></script>
+</body>
+</html>

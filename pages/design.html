@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design Canvas — Emberline Print Co. · Custom Apparel</title>
+<meta name="description" content="Place your artwork on the product and submit a custom order request. Emberline Print Co., Copperline Commons, Fairview." />
+<meta name="theme-color" content="#1A0A0A" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23800000'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='15' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EEP%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<link rel="stylesheet" href="../css/canvas.css" />
+<link rel="stylesheet" href="../css/shop.css" />
+</head>
+<body>
+<div class="page-fade"></div>
+<div class="top-loader"></div>
+
+<!-- ============================== TOP CONTACT BAR ============================== -->
+<div class="topbar">
+  <a class="tb-item tb-phone" href="tel:+18005550142"><span class="tb-ico" aria-hidden="true">&#9742;</span> (800) 555-0142</a>
+  <span class="tb-item tb-loc">Copperline Commons, Floor 2 &middot; Fairview</span>
+  <span class="tb-spacer"></span>
+  <span class="tb-item tb-hours">Open Today &middot; 10 AM</span>
+  <a class="tb-item tb-cta" href="contact.html">Contact Us</a>
+</div>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="../index.html#home" aria-label="Emberline Print Co. home">
+    <span class="monogram" data-brand-short>EP</span>
+    <span class="wordmark"><span data-brand>Emberline Print Co.</span><small data-brand-tagline>CUSTOM APPAREL</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a class="navlink" data-route="products" href="products.html">Custom Order</a>
+    <a class="navlink" data-route="studio" href="studio.html">3D Studio</a>
+    <a class="navlink" data-route="gallery" href="gallery.html">Shop Designs</a>
+    <a class="navlink" data-route="gangsheet" href="gangsheet.html">Gang Sheets</a>
+    <a class="navlink" data-route="about" href="about.html">About</a>
+    <a class="navlink" data-route="contact" href="contact.html">Contact</a>
+    <a class="navlink" data-route="account" href="account.html">Account</a>
+    <a class="nav-cart" href="cart.html" data-cart-open aria-label="Open cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+    <a class="nav-cta" href="products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div class="overlay" id="overlay">
+  <a data-route="products" href="products.html">Custom Order</a>
+  <a data-route="studio" href="studio.html">3D Studio</a>
+  <a data-route="gallery" href="gallery.html">Shop Designs</a>
+  <a data-route="gangsheet" href="gangsheet.html">Gang Sheets</a>
+  <a data-route="about" href="about.html">About</a>
+  <a data-route="contact" href="contact.html">Contact</a>
+  <a data-route="account" href="account.html">Account</a>
+  <a href="cart.html">Cart</a>
+  <a class="ov-shop" href="products.html">Shop the Catalog <span class="arr">&rarr;</span></a>
+  <div class="ov-foot">Copperline Commons, Floor 2 · Fairview · (800) 555-0142</div>
+</div>
+
+<main class="app-main">
+
+  <!-- ===== Header bar ===== -->
+  <div class="design-bar">
+    <a class="back" href="products.html">&larr; Back to Products</a>
+    <div class="bar-title" id="barTitle">Custom Order</div>
+    <button class="btn btn--primary is-disabled" id="submitBtnTop" type="button">Submit Order</button>
+  </div>
+
+  <!-- ===== No-product state ===== -->
+  <section class="no-product" id="noProduct" style="display:none">
+    <p class="tag">Custom Order</p>
+    <h1>Start Your Custom Order</h1>
+    <p>Pick what you want to print on and we'll open your design canvas right here, with your artwork ready to place, recolor and scale.</p>
+    <div class="actions"><a class="btn btn--primary" href="products.html">Choose a Product <span class="arr">&rarr;</span></a></div>
+  </section>
+
+  <!-- ===== Canvas + controls ===== -->
+  <div class="design-layout" id="designLayout">
+
+    <!-- Canvas -->
+    <div class="canvas-col">
+      <div class="canvas-stage" id="stage">
+        <div class="mockup" id="mockup"></div>
+        <div class="print-area" id="printArea">
+          <span class="pa-label" id="paLabel">PRINT AREA</span>
+        </div>
+      </div>
+      <div class="canvas-hint">Pick a demo artwork, then drag &amp; scale it inside the print area</div>
+    </div>
+
+    <!-- Controls -->
+    <aside class="controls" id="controls">
+
+      <!-- Section 1 — Product Options -->
+      <div class="ctrl-section">
+        <h3 id="prodName">Product</h3>
+        <div class="field-block">
+          <span class="field-label">Color</span>
+          <div class="swatch-row" id="colorSwatches"></div>
+        </div>
+        <div class="field-block">
+          <span class="field-label">Size</span>
+          <div class="opt-row" id="sizePills"></div>
+        </div>
+        <div class="field-block">
+          <span class="field-label">Quantity</span>
+          <input type="number" class="qty-input" id="qty" min="1" value="1" />
+        </div>
+      </div>
+
+      <!-- Section 2 — Demo Artwork (showcase build: uploads are disabled; pick a sample) -->
+      <div class="ctrl-section">
+        <span class="field-label">Choose a Demo Artwork</span>
+        <div class="art-pick-row" id="artPick" role="group" aria-label="Choose a demo artwork">
+          <button class="art-pick" type="button" data-art="../assets/img/demo-art-1.svg" data-name="Ember Ridge"><img src="../assets/img/demo-art-1.svg" alt="Ember Ridge roundel"></button>
+          <button class="art-pick" type="button" data-art="../assets/img/demo-art-2.svg" data-name="Bolt Shield"><img src="../assets/img/demo-art-2.svg" alt="Bolt shield"></button>
+          <button class="art-pick" type="button" data-art="../assets/img/demo-art-3.svg" data-name="Trailhead"><img src="../assets/img/demo-art-3.svg" alt="Trailhead pine badge"></button>
+          <button class="art-pick" type="button" data-art="../assets/img/demo-art-4.svg" data-name="Open Water"><img src="../assets/img/demo-art-4.svg" alt="Horizon waves mark"></button>
+        </div>
+        <p class="art-pick-note">Demo build &middot; artwork upload is disabled. Pick a sample to place it on the product.</p>
+        <div class="thumb-preview" id="thumbPreview">
+          <span class="tp-img" id="tpImg" role="img" aria-label="Selected demo artwork preview"></span>
+          <span class="tp-name" id="tpName"></span>
+          <a class="ghost" id="removeArt" href="#">Remove</a>
+        </div>
+      </div>
+
+      <!-- Section 3 — Design Position -->
+      <div class="ctrl-section">
+        <span class="field-label">Design Position</span>
+        <div class="align-row">
+          <button class="align-btn" type="button" data-align="left" aria-label="Align left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="13" y2="12"/><line x1="4" y1="18" x2="16" y2="18"/></svg>
+            <span>Left</span>
+          </button>
+          <button class="align-btn active" type="button" data-align="center" aria-label="Align center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="5" y1="18" x2="19" y2="18"/></svg>
+            <span>Center</span>
+          </button>
+          <button class="align-btn" type="button" data-align="right" aria-label="Align right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="11" y1="12" x2="20" y2="12"/><line x1="8" y1="18" x2="20" y2="18"/></svg>
+            <span>Right</span>
+          </button>
+        </div>
+        <div class="field-block" style="margin-top:18px">
+          <span class="field-label">Scale <span class="scale-val" id="scaleVal">100%</span></span>
+          <input type="range" class="scale" id="scale" min="50" max="150" value="100" aria-label="Scale design" />
+        </div>
+      </div>
+
+      <!-- Section 4 — Notes -->
+      <div class="ctrl-section">
+        <span class="field-label">Notes</span>
+        <textarea class="notes" id="notes" maxlength="300" placeholder="Any special instructions for our team?"></textarea>
+        <div class="char-count" id="charCount">0 / 300</div>
+      </div>
+
+      <!-- Section 5 — Order Summary -->
+      <div class="ctrl-section">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span class="s-key">Product</span><span class="s-val" id="sumProduct">&mdash;</span></div>
+        <div class="summary-row"><span class="s-key">Color</span><span class="s-val" id="sumColor">&mdash;</span></div>
+        <div class="summary-row"><span class="s-key">Size</span><span class="s-val" id="sumSize">&mdash;</span></div>
+        <div class="summary-row"><span class="s-key">Quantity</span><span class="s-val" id="sumQty">1</span></div>
+        <div class="summary-total"><span class="s-key">Estimated</span><span class="s-price" id="sumPrice">From $0</span></div>
+        <div class="summary-note">Final price confirmed after design review.</div>
+      </div>
+
+      <div class="submit-wrap">
+        <button class="btn btn--primary is-disabled" id="submitBtn" type="button">Submit Order <span class="arr">&rarr;</span></button>
+      </div>
+
+      <!-- Success state -->
+      <div class="success-state" id="successState">
+        <div class="ok-tick">&#10003;</div>
+        <h2>Added to Cart.</h2>
+        <p>Your custom piece, with the demo artwork you placed, is in your cart. Review it and check out, or keep customizing.</p>
+        <a class="btn btn--primary" href="cart.html">Go to Cart <span class="arr">&rarr;</span></a>
+        <a class="ghost" id="newOrder" href="#">&larr; Start a new order</a>
+      </div>
+
+    </aside>
+  </div>
+
+</main>
+
+<script src="../js/brand.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/account.js"></script>
+<script src="../js/design.js"></script>
+</body>
+</html>

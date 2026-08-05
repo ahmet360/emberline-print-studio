@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Demo artwork: horizon waves mark">
+<g stroke-linecap="round" fill="none">
+  <path d="M32,96 C64,72 96,72 120,96 C144,120 176,120 208,96" stroke="#E8C9A8" stroke-width="12"/>
+  <path d="M32,132 C64,108 96,108 120,132 C144,156 176,156 208,132" stroke="#C97070" stroke-width="12"/>
+  <path d="M32,168 C64,144 96,144 120,168 C144,192 176,192 208,168" stroke="#5C1010" stroke-width="12"/>
+</g>
+<circle cx="120" cy="56" r="20" fill="#C97070"/>
+<text x="120" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800" letter-spacing="5" fill="#E8C9A8">OPEN WATER CO.</text>
+</svg>
